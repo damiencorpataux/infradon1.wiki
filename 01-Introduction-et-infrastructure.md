@@ -24,10 +24,11 @@ Introduction à la CLI
 - Scriptable: permet d'automatiser des tâches système - opérations *bulk*, inter-processus, etc.
 - Simple, versatile, efficace (oui, oui!) - vs. GUI: cosmétique, cadrage fonctionnel fort 
 
-Environements de déployement
+Environements de déployement (1)
 -
 - Modèle: Développement ⮕ Testing ⮕ Staging ⮕ Production
 - Adaptation: Développement (local) ⮕ Staging (docker)
+- Raison: Tout le monde développe et teste son code dans son environnement de *développement* pour ensuite le déployer dans l'environnement de *production*. 
 
 Docker
 -
