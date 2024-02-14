@@ -16,7 +16,8 @@ Environements de déployement
 - Modèle: Développement ⮕ Testing ⮕ Staging ⮕ Production
 - Adaptation: Développement (local) ⮕ Staging (docker)
 
-Installation de Docker
+Docker
 -
 - Containeriser un processus: séparation totale jusqu'au kernel (non-compris)
 - Vs. virtualiser un OS: séparation totale jusqu'au BIOS (y compris)
+- Installation de Docker pour l'environnement de Production
