@@ -1,3 +1,16 @@
+Website ? Cloud ? Kubernetes ? Docker ? Linux ? CLI ? Everywhere beyond our fingers.
+
+Introduction aux SGBD
+-
+- Permet le stockage de données relationnelles - leur typologie est souvent *en arbre*
+- Permet la manipulation et l'interrogation de ces données - le résultat d'une requête est toujours *à plat*
+- Permet de gérer des volumes de données importants grâce à des techniques d'optimisation
+  - Optimisation des requêtes: implicite (automatique) et explicite (manuel)
+  - Optimisation des structures: indexes
+- Permet de garantir l'intégrité des données
+  - Contraintes de colonnes et de tables
+  - Intégrité référentielle
+
 Introduction à Linux
 -
 - Majoritairement utilisé dans les infrastructures serveurs (vs. workstations)
