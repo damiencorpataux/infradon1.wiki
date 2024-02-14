@@ -1,30 +1,47 @@
-Development, testing, staging, production...
+Client, Serveur... Development, testing, staging, production...
 
-Environnements de déployement (2)
+Architecture client/serveur
 -
-...todo: schema
-- **Développement**: Environnement personnel de l'ingénieur
-- **Testing**: Environnement où sont exécutés les tests unitaires
-- **Staging**: Environnement permettant aux super-user de tester en vrai une nouvelle version
-- **Production**: Environnement réellement utilisé pour l'opérationnel quotidien
+Dans notre cas d'utilisation, nous avons un ou plusieurs clients qui se connectent au serveur pour exécuter des requêtes SQL afin de manipuler et interroger les données.
 
-Environnement de développement
--
-- [Installation de PostgreSQL en local](../blob/master/infra) en tant qu'*environnement de développement*
+- **Serveur**: Machine faisant tourner un OS qui fait tourner une application qui fournit un service
+- **Client**: Machine faisant tourner un OS qui fait tourner une application qui utilise le service fourni par le serveur
+- Une architecture client/serveur peut être *centralisée* ou *décentralisée*.
 
-Environnement de production
--
-- [Installation de PostgreSQL dans Docker](../blob/master/infra) pour simuler l'*environnement de *production*
+![Architecture client/serveur](https://upload.wikimedia.org/wikipedia/commons/d/db/Modèle-client-serveur.svg)
+<br>Source: Wikimedia
 
-Présentation de l'architecture client/serveur
+Environnements de déploiement (2)
 -
-...todo: schema
-- Serveur: Machine faisant tourner un OS qui fait tourner une application qui fournit un service
-- Client: Machine faisant tourner un OS qui fait tourner une application qui utilise le service fourni par le serveur
-- NB: Centralisé ou décentralisé.
+Le concept d'environnement de déploiement vient de l'idée qu'il faut un espace de travail pour chaque étape du développement d'un système IT.
+De plus, chaque élément du système IT doit tourner dans chaque environnement (database, application et autres services).
+- **Développement**: Environnement personnel de l'ingénieur, sur son ordinateur
+- **Testing**: Environnement où sont exécutés les tests unitaires, sur un serveur interne
+- **Staging**: Environnement permettant aux super-user de tester en vrai une nouvelle version, sur un server semi-interne
+- **Production**: Environnement réellement utilisé pour l'opérationnel quotidien, sur un serveur publique
 
-Présentation et installation des types de clients (CLI et GUI) pour se connecter à PostgreSQL
+Dans notre cas, l'installation de PostgreSQL et ses données (une instance) se fait dans un *environnement* dans lequel on *déploie* une application.
+Ceci permet de faire des esssais-erreurs dans les environnements *développement* ou *testing*, mais *pas* dans l'environnement de *production*.
+
+Voici un autre exemple de *modèle d'environnements de déploiement*:
+<br>![Exemple d'un modèle d'environnements de déploiement](img/deployment-environments.png)
+<br>Source: https://tinaeldevresse.eu/fr/blog/deployment-environments
+
+
+Installation pour notre use-case
 -
-- CLI: Command Line Interface: Moins lisible mais plus automatisable
-- GUI: Graphical User Interface: Plus lisible mais moins automatisable
-- [Installation du client PostgreSQL](../blob/master/infra) en local
+Dans notre cas d'utilisation, nous mettons en place 2 environnements:
+- **Développement**
+- **Production**
+
+A vous de jouer: [Installation de PostgreSQL en local et dans Docker](../blob/main/infra)
+
+
+Clients PostgreSQL
+-
+Le client permet de se connecter au serveur PostgreSQL pour exécuter des requêtes SQL, notamment.
+- **CLI**: Command Line Interface: Moins lisible mais plus automatisable
+- **GUI**: Graphical User Interface: Plus lisible mais moins automatisable
+- Librairies: Brique programmatiques (Java, Python, C#, etc.)
+
+A vous de jouer: [Installation des clients GUI et CLI](../blob/main/infra) en local
