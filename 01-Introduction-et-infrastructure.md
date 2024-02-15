@@ -79,7 +79,3 @@ pour faire tourner une 2ème instance serveur PostgreSQL.
 - Vs. virtualiser un OS: séparation totale jusqu'au BIOS (y compris)
 
 A vous de jouer: [Installation de PostgreSQL dans Docker](../blob/main/infra)
-
-Comparaison: Bare metal - Virtual - Container:
-<br>![Alt text](img/baremetal-virtual-container.png)
-<br>Source: https://medium.com/techmormo/what-is-virtualization-bare-metal-vs-virtual-machines-vs-containers-f3d8be22ad34

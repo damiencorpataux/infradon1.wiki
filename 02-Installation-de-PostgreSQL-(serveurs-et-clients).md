@@ -23,10 +23,6 @@ De plus, chaque élément du système IT doit tourner dans chaque environnement 
 Dans notre cas, l'installation de PostgreSQL et ses données (une instance) se fait dans un *environnement* dans lequel on *déploie* une application.
 Ceci permet de faire des esssais-erreurs dans les environnements *développement* ou *testing*, mais *pas* dans l'environnement de *production*.
 
-Voici un autre exemple de *modèle d'environnements de déploiement*:
-<br>![Exemple d'un modèle d'environnements de déploiement](img/deployment-environments.png)
-<br>Source: https://tinaeldevresse.eu/fr/blog/deployment-environments
-
 
 Installation pour notre use-case
 -
@@ -34,7 +30,11 @@ Dans notre cas d'utilisation, nous mettons en place 2 environnements:
 - **Développement**
 - **Production**
 
-A vous de jouer: [Installation de PostgreSQL en local et dans Docker](../blob/main/infra)
+A vous de jouer: [Installation de PostgreSQL en local](../blob/main/infra)
+
+Comparaison: Bare metal - Virtual Machine - Container (Docker):
+<br>![Comparison](img/baremetal-virtual-container.png)
+<br>Source: https://medium.com/techmormo/what-is-virtualization-bare-metal-vs-virtual-machines-vs-containers-f3d8be22ad34
 
 
 Clients PostgreSQL
@@ -42,6 +42,7 @@ Clients PostgreSQL
 Le client permet de se connecter au serveur PostgreSQL pour exécuter des requêtes SQL, notamment.
 - **CLI**: Command Line Interface: Moins lisible mais plus automatisable
 - **GUI**: Graphical User Interface: Plus lisible mais moins automatisable
+- **Web**: Plus accessible, moins de fonctionnalités
 - Librairies: Brique programmatiques (Java, Python, C#, etc.)
 
 A vous de jouer: [Installation des clients GUI et CLI](../blob/main/infra) en local
