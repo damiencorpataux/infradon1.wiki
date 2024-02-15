@@ -1,31 +1,29 @@
 Bienvenue au cours Infrastructures de données !
 -
-
-Le saviez-vous ? Tous les systèmes cloud que nous utilisons font abondamment usage de cette *technologie: les DBMS (SGBD)*.
-- DBMS: Database Management System
-- SGBD: Système de Gestion de Bases de Données
-
-L'usage de toute technologie implique un *workflow* et des *best practices*: une méthode éprouvée pour assurer le coup. Typiquement:
-- Architecture système pour les logiciels SGBD et permettre d'y accéder
-- Modèles et techniques de gestion pour le stockage, l'utilisation et la pérennité des données
-- Environnements séparés pour le développement et la production
-- Containerisation et virtualisation pour cloisonner et optimiser les ressources serveurs
-
-Cet ensemble d'éléments constitue une *infrastructure de données*.
-
-
-Notre programme de cours
--
 Suite à votre cours "De la donnée à l'information", vous avez ici l'occasion de voir les bases théoriques *et pratiques* de comment mettre en place une infrastructure de données, stocker et manipuler vos *données relationnelles* à l'aide d'un *SGBD* et l'architecture système y relative.
 
-Acquis nécessaires au cours:
+Acquis nécessaires:
 - Bases de modélisation de données relationnelles
 - Bases du langage SQL
+
+Objectifs du cours:
+- Connaître la problématique générale des infrastructures de données et du stockage de l’information en fonction des différents types de données.
+- Maîtriser la transformation de la modélisation conceptuelle de données dans un modèle physique.
+- Maîtriser les bases de l’administration d’une base de données relationnelles.
+- S’initier aux principes de bases liées à la sécurité des infrastructures de données: contrôle d’accès, sauvegarde
+- Connaître les problématiques liées à l’optimisation d’une base de données relationnelles dans le contexte d’une application Web.
+Pratiquer la mise en place d’une base de données relationnelle.
+
+Imbrication des connaissances permettant la mise en place d'une *infrastructure de données*:
+<br><br>![Imbrication des connaissances](img/acquis-necessaires.drawio.png)
 
 
 Documentation
 -
 - Support de cours: les 15 sessions du cours sont sur votre gauche
+
+- Support pratique (installation infrastructure):
+  <br>https://github.com/damiencorpataux/infradon1/tree/main/infra
 
 - Documentation officielle PostreSQL en ligne
   <br>https://docs.postgresql.fr/

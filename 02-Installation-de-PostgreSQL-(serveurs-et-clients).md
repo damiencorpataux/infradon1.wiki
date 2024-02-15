@@ -24,13 +24,20 @@ Dans notre cas, l'installation de PostgreSQL et ses données (une instance) se f
 Ceci permet de faire des esssais-erreurs dans les environnements *développement* ou *testing*, mais *pas* dans l'environnement de *production*.
 
 
-Installation pour notre use-case
+Installation PostgreSQL (en local)
 -
 Dans notre cas d'utilisation, nous mettons en place 2 environnements:
 - **Développement**
+  - PostgreSQL installé en local sur nos machines
+  - Répondant au port non-standard 5433
 - **Production**
+  - PostgreSQL installé dans un container Docker en local sur nos machines
+  - Répondant au port 5432
 
-A vous de jouer: [Installation de PostgreSQL en local](../blob/main/infra)
+Nous avons déjà installé PostgreSQL (production) dans la session précédente, nous allons installer PostgreSQL (développement) en local sur nos machines.
+
+A vous de jouer:
+- [Installation de PostgreSQL en local](../blob/main/infra)
 
 Comparaison: Bare metal - Virtual Machine - Container (Docker):
 <br>![Comparison](img/baremetal-virtual-container.png)
@@ -45,4 +52,17 @@ Le client permet de se connecter au serveur PostgreSQL pour exécuter des requê
 - **Web**: Plus accessible, moins de fonctionnalités
 - Librairies: Brique programmatiques (Java, Python, C#, etc.)
 
-A vous de jouer: [Installation des clients GUI et CLI](../blob/main/infra) en local
+A vous de jouer:
+- [Installation des clients GUI et CLI](../blob/main/infra) en local
+- [Population du jeu de données d'exemple](../blob/main/infra) pour les 2 environnements
+
+
+Import des données d'exemple
+-
+Nous importons le jeu d'exemple afin de pratiquer l'utilisation du langage SQL sur Postgres.
+
+A nous de jouer:
+- Inspectons le jeu de données dans le répertoire [/data du dépôt github](../blob/main/data).
+
+A vous de jouer:
+- Populez la base de données avec le jeu de données d'exemple [en suivant les instruction pratiques](../blob/main/infra).
