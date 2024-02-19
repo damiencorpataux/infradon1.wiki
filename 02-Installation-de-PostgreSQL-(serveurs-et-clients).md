@@ -8,8 +8,11 @@ Dans notre cas d'utilisation, nous avons un ou plusieurs clients qui se connecte
 - **Client**: Machine faisant tourner un OS qui fait tourner une application qui utilise le service fourni par le serveur
 - Une architecture client/serveur peut être *centralisée* ou *décentralisée*.
 
-![Architecture client/serveur](https://upload.wikimedia.org/wikipedia/commons/d/db/Modèle-client-serveur.svg)
-<br>Source: Wikimedia
+![Architecture client/serveur](img/architecture-client-serveur.drawio.png)
+
+<!-- ![Architecture client/serveur](https://upload.wikimedia.org/wikipedia/commons/d/db/Modèle-client-serveur.svg)
+<br>Source: Wikimedia -->
+
 
 Environnements de déploiement (2)
 -
@@ -62,7 +65,10 @@ Import des données d'exemple
 Nous importons le jeu d'exemple afin de pratiquer l'utilisation du langage SQL sur Postgres.
 
 A nous de jouer:
-- Inspectons le jeu de données dans le répertoire [/data du dépôt github](../blob/main/data).
+- Inspectons le jeu de données dans le répertoire [/data du dépôt github](../blob/main/data)
 
 A vous de jouer:
-- Populez la base de données avec le jeu de données d'exemple [en suivant les instruction pratiques](../blob/main/infra).
+- Populez la base de données avec le jeu de données d'exemple [en suivant les instruction pratiques](../blob/main/infra)
+- Essayez des requêtes SQL de type SELECT sur le jeu de données
+  - `SELECT * FROM customer;`
+  - `SELECT COUNT(*) FROM customer;`
