@@ -3,7 +3,9 @@ Website ? Cloud ? Kubernetes ? Docker ? Linux ? CLI ? Everywhere beyond our fing
 Introduction aux infrastructures de données
 -
 Le rôle d'une *infrastructure* est de mettre à disposition un ou plusieurs *services*.
-<br>Dans notre cas, une *base de donnée relationnelle* accessible sur le port 5432 (et 5433 pour l'*environnement de développement*).
+<br>Dans notre cas, une *base de donnée relationnelle* accessible sur le port 5433 pour l'*environnement de production* (et 5432 pour l'*environnement de développement*).
+
+Note: Nous utilisons le port postgres standard 5432 pour l'environnement de développement (en local sur votre machine) pour ceux qui ont déjà un serveur Postgres installé.
 
 Voici une vision générale d'un système d'information:
 

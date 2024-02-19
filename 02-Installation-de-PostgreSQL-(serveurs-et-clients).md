@@ -29,10 +29,10 @@ Installation PostgreSQL (en local)
 Dans notre cas d'utilisation, nous mettons en place 2 environnements:
 - **Développement**
   - PostgreSQL installé en local sur nos machines
-  - Répondant au port non-standard 5433
+  - Répondant au port 5432
 - **Production**
   - PostgreSQL installé dans un container Docker en local sur nos machines
-  - Répondant au port 5432
+  - Répondant au port non-standard 5433
 
 Nous avons déjà installé PostgreSQL (production) dans la session précédente, nous allons installer PostgreSQL (développement) en local sur nos machines.
 
