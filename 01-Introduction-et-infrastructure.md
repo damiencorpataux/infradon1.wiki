@@ -10,9 +10,9 @@ Voici une vision générale d'un système d'information:
 
 Où est la limite du domaine des infrastructures de données ?
 
-L'usage de toute technologie (ici un SGBD) implique un *workflow* et des *best practices*: une méthode éprouvée pour assurer le coup. Typiquement:
-- Logiciels SGBD installés, configurée, populés et fonctionnels
-- Systèmes d'exploitation fonctionnels pour les logiciels SGBD et permettre d'y accéder
+L'usage de toute technologie (ici un SGBDR) implique un *workflow* et des *best practices*: une méthode éprouvée pour assurer le coup. Typiquement:
+- Logiciels SGBDR installés, configurée, populés et fonctionnels
+- Systèmes d'exploitation fonctionnels pour les logiciels SGBDR et permettre d'y accéder
 - Modèles et techniques de gestion pour le stockage, l'utilisation et la pérennité des données
 - Environnements séparés pour le développement et la production
 - Containerisation et virtualisation pour cloisonner et optimiser les ressources serveurs
@@ -20,7 +20,7 @@ L'usage de toute technologie (ici un SGBD) implique un *workflow* et des *best p
 Cet ensemble d'éléments constitue une *infrastructure de données*.
 
 
-Introduction aux SGBD
+Introduction aux SGBDR
 -
 - Permet le stockage de données relationnelles
 - Permet la manipulation et l'interrogation de ces données
@@ -33,7 +33,9 @@ Introduction aux SGBD
 
 Tous les systèmes cloud que nous utilisons font abondamment usage de cette *technologie: les DBMS (SGBD)*.
 - DBMS: Database Management System
+- RDBMS: *Relationnal* Database Management System
 - SGBD: Système de Gestion de Bases de Données
+- SGBDR: Système de Gestion de Bases de Données *Relationnelles*
 
 Nous utiliserons le SGBD PostgreSQL
 - Installé en local sur votre machine (Windows/MacOS/Linux)
