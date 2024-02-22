@@ -81,7 +81,7 @@ Utiliser la CLI
 A vous de jouer:
 - [Lancez un CLI Linux](../blob/main/infra#lancer-un-cli-linux) en vous connectant par SSH sur un serveur Linux !
 - Trouver un tutoriel `bash` et essayer les commandes
-
+  - Que fait la commande `echo` ?
 
 Installation PostgreSQL (en local)
 -
