@@ -1,17 +1,21 @@
-SQL Contenu: INSERT, UPDATE, DELETE
+
+Structure d'une *requête SQL* de type `SELECT`:
+<br>![Requête SQL](https://learnsql.com/blog/sql-query-basic-elements/1.jpg)
+<br>Source: https://learnsql.com/blog/sql-query-basic-elements/
+
+SQL Manipulation de données: INSERT, UPDATE, DELETE
 -
 
 ...todo
 
-SQL Requêtes: SELECT, JOIN
+SQL Interrogation: SELECT
 -
 ...todo
 
-SQL Jointures: JOIN
+Les Jointures: JOIN
 -
 ...todo
 Rappel: jointures externes
-
 <br>![INNER JOIN](img/inner_join.png)
 <br>![LEFT JOIN](img/left_join.png)
 <br>![RIGHT JOIN](img/right_join.png)
