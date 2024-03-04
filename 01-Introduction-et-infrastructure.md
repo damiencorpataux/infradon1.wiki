@@ -114,3 +114,8 @@ Nous allons installer les clients CLI et GUI et nous connecter aux serveurs Post
 A vous de jouer:
 - [Installez des clients GUI et CLI](../blob/main/infra#installation-du-serveur-postgresql-en-local) en local
 - [Connctez-vous aux serveurs: local et distant](../blob/main/infra#clients-postgresql)
+
+
+Take Away
+=
+...todo

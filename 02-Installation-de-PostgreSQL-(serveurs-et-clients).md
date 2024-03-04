@@ -106,3 +106,8 @@ Comparaison: Bare metal - Virtual Machine - Container (Docker):
 <br>![Comparison](img/baremetal-virtual-container.png)
 <br>Source: https://medium.com/techmormo/what-is-virtualization-bare-metal-vs-virtual-machines-vs-containers-f3d8be22ad34
  -->
+
+
+Take Away
+=
+...todo
