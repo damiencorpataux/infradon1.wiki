@@ -34,10 +34,12 @@ Introduction aux SGBDR
 Tous les systèmes cloud que nous utilisons font abondamment usage de cette *technologie: les DBMS (SGBD)*.
 - DBMS: Database Management System
 - RDBMS: *Relationnal* Database Management System
+
+En anglais:
 - SGBD: Système de Gestion de Bases de Données
 - SGBDR: Système de Gestion de Bases de Données *Relationnelles*
 
-Nous utiliserons le SGBD PostgreSQL
+Nous utiliserons le logiciel SGBD PostgreSQL...
 - Installé en local sur votre machine (Windows/MacOS/Linux)
 - *Et* sur une machine containerisée (Linux) tournant en local sur votre machine (via Docker).
 
