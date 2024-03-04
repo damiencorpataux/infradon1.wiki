@@ -1,31 +1,31 @@
-<mxfile host="app.diagrams.net" modified="2024-02-15T00:35:06.931Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:122.0) Gecko/20100101 Firefox/122.0" etag="jlbDarZloegcyF938m_c" version="23.1.4" type="device">
+<mxfile host="Electron" modified="2024-03-04T20:20:41.684Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/23.1.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="j9D5h8byu71RHkZft-3c" version="23.1.5" type="device">
   <diagram name="Page-1" id="wF86ZjYi84KtoMveu53g">
-    <mxGraphModel dx="1026" dy="601" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1026" dy="693" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="yvM46u343fYo1S9QSZn1-11" value="Intérêts&lt;br&gt;..." style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;dashed=1;dashPattern=12 12;gradientColor=#B3B3B3;gradientDirection=north;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-11" value="Intérêts&lt;br style=&quot;font-size: 14px;&quot;&gt;..." style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;dashed=1;dashPattern=12 12;gradientColor=#4C6487;gradientDirection=south;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="80" width="720" height="720" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-10" value="Utilisateurs&lt;br&gt;(Humains)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-10" value="Utilisateurs&lt;br style=&quot;font-size: 14px;&quot;&gt;(Humains)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#d5739d;fontStyle=1;fillColor=#e6d0de;strokeColor=#996185;gradientDirection=south;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="120" y="40" width="640" height="640" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-7" value="Clients&lt;br&gt;&lt;div&gt;(Applications, automates)&lt;br&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;gradientDirection=north;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-7" value="Clients&lt;br style=&quot;font-size: 14px;&quot;&gt;&lt;div style=&quot;font-size: 14px;&quot;&gt;(Applications, automates)&lt;br style=&quot;font-size: 14px;&quot;&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#4C6487;gradientDirection=south;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="160" y="80" width="560" height="560" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-6" value="Réseau" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;gradientDirection=south;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-6" value="Réseau" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#d5739d;gradientDirection=south;fontStyle=1;fillColor=#e6d0de;strokeColor=#996185;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="200" y="120" width="480" height="480" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-5" value="Serveur&lt;br&gt;(Machine)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;gradientDirection=north;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-5" value="Serveur&lt;br style=&quot;font-size: 14px;&quot;&gt;(Machine)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#4C6487;gradientDirection=south;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="240" y="160" width="400" height="400" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-4" value="OS&lt;br&gt;(Système d&#39;exploitation)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-4" value="OS&lt;br style=&quot;font-size: 14px;&quot;&gt;(Système d&#39;exploitation)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#d5739d;fontStyle=1;fillColor=#e6d0de;strokeColor=#996185;gradientDirection=south;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="280" y="200" width="320" height="320" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-3" value="&lt;div&gt;SGBD&lt;/div&gt;&lt;div&gt;(DBMS)&lt;br&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#B3B3B3;gradientDirection=north;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-3" value="&lt;div style=&quot;font-size: 14px;&quot;&gt;SGBD&lt;/div&gt;&lt;div style=&quot;font-size: 14px;&quot;&gt;(DBMS)&lt;br style=&quot;font-size: 14px;&quot;&gt;&lt;/div&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;verticalAlign=top;gradientColor=#4C6487;gradientDirection=south;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="320" y="240" width="240" height="240" as="geometry" />
         </mxCell>
-        <mxCell id="yvM46u343fYo1S9QSZn1-2" value="Données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;gradientColor=#B3B3B3;fontStyle=1" vertex="1" parent="1">
+        <mxCell id="yvM46u343fYo1S9QSZn1-2" value="Données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;gradientColor=#d5739d;fontStyle=1;fillColor=#e6d0de;strokeColor=#996185;gradientDirection=south;fontSize=27;spacing=-1;fontColor=#000000;" parent="1" vertex="1">
           <mxGeometry x="360" y="280" width="160" height="160" as="geometry" />
         </mxCell>
       </root>
