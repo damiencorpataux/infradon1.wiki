@@ -2,7 +2,10 @@ Un monde d'information...
 
 Introduction aux infrastructures de données
 -
-Le rôle d'une *infrastructure* est de mettre à disposition un ou plusieurs *services*.
+Le rôle d'une *infrastructure* est de mettre à disposition un ou plusieurs *services*. Ici, un service de *base de donnée relationnelle* fourni par le logiciel PostgreSQL.
+
+Le service est ensuite consommé par un ou plusieurs *clients*, par exemple une *application web*, ou un *client CLI* comme `psql`.
+
 
 Voici une vision générale d'un système d'information:
 
@@ -15,7 +18,6 @@ L'usage de toute technologie (ici un SGBDR) implique un *workflow* et des *best 
 - Systèmes d'exploitation fonctionnels pour les logiciels SGBDR et permettre d'y accéder
 - Modèles et techniques de gestion pour le stockage, l'utilisation et la pérennité des données
 - Environnements séparés pour le développement et la production
-- Containerisation et virtualisation pour cloisonner et optimiser les ressources serveurs
 
 Cet ensemble d'éléments constitue une *infrastructure de données*.
 
@@ -39,9 +41,9 @@ En anglais:
 - SGBD: Système de Gestion de Bases de Données
 - SGBDR: Système de Gestion de Bases de Données *Relationnelles*
 
-Nous utiliserons le logiciel SGBD PostgreSQL...
+Nous utiliserons [le logiciel SGBD PostgreSQL](https://www.postgresql.org/about/)...
 - Installé en local sur votre machine (Windows/MacOS/Linux)
-- *Et* sur une machine containerisée (Linux) tournant en local sur votre machine (via Docker).
+- *Et* sur une machine de production (Linux).
 
 
 Introduction à Linux
@@ -53,7 +55,7 @@ Introduction à Linux
 - *"96.3% of the top 1 million web servers are running Linux. The remainder is split between Windows, 1.9%, and FreeBSD, 1.8%."*  - [ZDNet](https://www.zdnet.com/home-and-office/networking/can-the-internet-exist-without-linux/)
 
 ![Linux penguin](https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/1200px-Tux.svg.png)
-<br>Donc, Linux occupe une place importante dans le monde des infrastructures serveur...
+<br>Bref, Linux occupe une place importante dans le monde des infrastructures serveur...
 
 Introduction à la CLI
 -
@@ -94,10 +96,12 @@ Dans notre cas d'utilisation, nous mettons en place 2 environnements:
   - PostgreSQL installé en local sur nos machines
   - Répondant au port 5432
 - **Production**
-  - PostgreSQL installé dans un container Docker en local sur nos machines
+  <!-- - PostgreSQL installé dans un container Docker en local sur nos machines -->
+  - PostgreSQL installé sur un serveur Linux
   - Répondant au port non-standard 5433
 
-Nous avons déjà installé PostgreSQL (production) dans la session précédente, nous allons installer PostgreSQL (développement) en local sur nos machines.
+<!-- Nous avons déjà installé PostgreSQL (production) dans la session précédente, n -->
+Nous allons installer PostgreSQL (développement) en local sur nos machines.
 
 A vous de jouer:
 - [Installation de PostgreSQL en local](../blob/main/infra)
