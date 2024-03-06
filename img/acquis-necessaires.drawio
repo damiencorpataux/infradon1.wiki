@@ -1,17 +1,17 @@
-<mxfile host="app.diagrams.net" modified="2024-02-15T22:15:44.758Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2.1 Safari/605.1.15" etag="YkHMMQRhBiYXFO8go5fE" version="23.1.4" type="device">
+<mxfile host="Electron" modified="2024-03-07T21:43:00.302Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/23.1.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="j0LnrDDeLO68VcLpPFrA" version="23.1.5" type="device">
   <diagram name="Page-1" id="TTa1i4yakvh13I-fnJBg">
-    <mxGraphModel dx="1026" dy="641" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1026" dy="693" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="YoCLlZUtER4gQmCUSNXD-3" value="Infrastructures&lt;br style=&quot;font-size: 15px;&quot;&gt;de données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#b1ddf0;fillStyle=auto;strokeColor=#10739e;opacity=50;verticalAlign=bottom;spacing=27;fontSize=15;" vertex="1" parent="1">
+        <mxCell id="YoCLlZUtER4gQmCUSNXD-3" value="Infrastructures&lt;br style=&quot;font-size: 15px;&quot;&gt;de données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0050ef;fillStyle=auto;strokeColor=#001DBC;opacity=50;verticalAlign=bottom;spacing=27;fontSize=15;fontColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="400" y="190" width="160" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="YoCLlZUtER4gQmCUSNXD-2" value="Modélisation&lt;br style=&quot;font-size: 15px;&quot;&gt;des données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillStyle=auto;opacity=50;verticalAlign=top;align=right;spacing=27;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;" vertex="1" parent="1">
-          <mxGeometry x="460" y="80" width="160" height="160" as="geometry" />
-        </mxCell>
-        <mxCell id="YoCLlZUtER4gQmCUSNXD-1" value="Programmation&lt;br style=&quot;font-size: 15px;&quot;&gt;SQL &amp;amp; Web" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;fillStyle=auto;strokeColor=#82b366;opacity=50;verticalAlign=top;align=left;spacing=27;fontSize=15;" vertex="1" parent="1">
+        <mxCell id="YoCLlZUtER4gQmCUSNXD-1" value="Programmation&lt;br style=&quot;font-size: 15px;&quot;&gt;SQL &amp;amp; Web" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#66CC00;fillStyle=auto;strokeColor=#3A5431;opacity=50;verticalAlign=top;align=left;spacing=27;fontSize=15;fontColor=#ffffff;" parent="1" vertex="1">
           <mxGeometry x="345" y="80" width="160" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="YoCLlZUtER4gQmCUSNXD-2" value="Modélisation&lt;br style=&quot;font-size: 15px;&quot;&gt;des données" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillStyle=auto;opacity=50;verticalAlign=top;align=right;spacing=27;fillColor=#e51400;strokeColor=#B20000;fontSize=15;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="460" y="80" width="160" height="160" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

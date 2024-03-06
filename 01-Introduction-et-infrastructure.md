@@ -122,6 +122,8 @@ A vous de jouer:
 - [Connctez-vous aux serveurs: local et distant](../blob/main/infra#clients-postgresql)
 
 
+<!-- 
 Take Away
 =
 ...todo
+-->

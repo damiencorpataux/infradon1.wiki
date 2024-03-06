@@ -1,8 +1,16 @@
-Un SGBDR permet de gérer des *modèles de données relationnels* contient des *databases* qui contiennent des *schemas* qui contiennent des *tables* qui contiennent des *colonnes* qui sont formés de *types*, de *relations*, de *contraintes* et d'*indexes*.
+Données relationnelles dans Postgres
+-
+Un SGBDR comme Postgres permet de gérer des *données relationnelles*. Ces données sont stockées sous forme d'*enregistrements* dans des *tables* composées de *colonnes*, chaque *colonne* étant définie par un *type*, et d'autres options comme des *index*, des *contraintes*, etc.
 
-Dans un modèle de données relationnel, nous trouverons notamment les éléments suivants:
+Les *tables* peuvent être organisées par projet dans une *database*, éventuellement sous-organisés via des *schemas*. Ce sont les *schémas* qui contiennent directement les *tables* qui contiennent nos précieuses données.
+
+Entre les *tables*, il y a des *relations* qui sont à la base du concept de *données relationnelles*.
+
+<!-- TODO: Diagram of what contains what, as drawn during the lesson -->
+
+Dans Postgres, nous trouverons notamment les éléments suivants:
 - **Database**: Unité racine d'un ensemble de données (personnes, clients, commandes, paiements, etc.), les databases sont cloisonnées et n'ont pas accès entre elles
-- **Schema**: Permet de séparer les *tables* en groupes sémantiquement cohérents
+- **Schema**: Permet de séparer les *tables* en groupes sémantiquement cohérents - nous utilisons uniquement le schéma par défaut `public`
 - **Table**: Permet de définir un *entité* et ses *champs* (terme relationnel: les *colonnes*)
 - **Column**: Unité représentant un *champs* d'une entité
 - **Type**: Unité définissant el type de donnée contenu dans un *colonne* (booléen, numérique, caractère, chaîne de caractère, etc.)
@@ -10,36 +18,49 @@ Dans un modèle de données relationnel, nous trouverons notamment les élément
 - **Constraint**: Unité permettant le contrôle des données lors de la modification de données 
 - **Index**: Unité permettant d'accélérer l'interrogation des données
 
-Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous utilisons des *instructions SQL* (ou *SQL statement*)s:
-**Créer database**
-- `CREATE DATABASE`
-  <br>https://www.postgresql.org/docs/current/sql-createdatabase.html
-- `ALTER DATABASE`
-  <br>https://www.postgresql.org/docs/current/sql-alterdatabase.html
-- `DROP DATABASE`
-  <br>https://www.postgresql.org/docs/current/sql-dropdatabase.html
+Les opérations CRUD
+-
+Nous parlons d'opérations CRUD pour
+- **Create**: créer des entités
+- **Read**: lire le contenu des entités, ou les lister
+- **Update**: modifier le contenu des entités
+- **Delete**: supprimer le contenu du entités
 
-**Créer tables**
-- `CREATE TABLE`
+Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous utilisons des *instructions SQL* (ou *SQL statements*):
+
+**Databases**
+- `CREATE DATABASE`: Créer base de données
+  <br>https://www.postgresql.org/docs/current/sql-createdatabase.html
+- `\list` ou `\l` (dans `psql`): Lister les bases de données existantes
+  <br>https://www.postgresql.org/docs/current/sql-createdatabase.html
+- `ALTER DATABASE`: Modifier les paramètres d'une base de données (ceci influence sont comportement et son fonctionnement)
+  <br>https://www.postgresql.org/docs/current/sql-alterdatabase.html
+- `DROP DATABASE`: Supprimer une base de données
+  <br>https://www.postgresql.org/docs/current/sql-dropdatabase.html
+- `\connect` (dans `psql`): Changer la base de données active (celle où on est en train de travailler)
+
+**Tables**
+- `CREATE TABLE`: Créer
   <br>https://www.postgresql.org/docs/current/sql-createtable.html
-- `ALTER TABLE`
+- `\d` (dans `psql`): Lister
+- `ALTER TABLE`: Modifier
   <br>https://www.postgresql.org/docs/current/sql-altertable.html
-- `DROP TABLE`
+- `DROP TABLE`: Supprimer
   <br>https://www.postgresql.org/docs/current/sql-droptable.html
 
-**Peupler, modifier et supprimer:**
-- `INSERT INTO table VALUES (...)`
+**Données**
+- `INSERT INTO table VALUES (...)`: Créer un enregistrement
   <br>https://www.postgresql.org/docs/current/sql-insert.html
-- `DELETE FROM table WHERE ...`
+- `DELETE FROM table WHERE ...`: Supprimer un ou plusieurs enregistrements
   <br>https://www.postgresql.org/docs/current/sql-delete.html
-- `UPDATE table WHERE ...`
+- `UPDATE table WHERE ...`: Modifier 
   <br>https://www.postgresql.org/docs/current/sql-update.html
 - Condition:
   - `WHERE`
     <br>https://www.postgresql.org/docs/7.1/queries.html
     <br>https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/
 
-**Interroger**
+**Interrogation, requêtage**
 - Statement: `SELECT`
   <br>https://www.postgresql.org/docs/current/sql-select.html
   - Table source: `FROM`
@@ -55,8 +76,10 @@ A vous de jouer:
 - Cherchez sur le web des tutoriaux vous permettant d'essayer ces instructions et d'en comprendre le fonctionnement
 
 
-Les types
+Elements de base
 -
+Les types
+<br>
 Au sens large, un *type de donnée* définit la manière dont une donnée va être encodée (en binaire) lors de son insertion dans un système numérique - ici un *SGBDR*.
 
 Parmi les types les plus répandus, nous avons par exemple:
@@ -75,9 +98,8 @@ Dans Postgres, nous trouvons:
   - Par exemple, PostGIS (type géographiques)
     <br>https://postgis.net/documentation/getting_started/
 
-
 Les opérateurs
--
+<br>
 - `+`, eg. `SELECT 1+1`
 - `-`, eg. `SELECT 10-1`
 - `*`, eg. `SELECT 2*2`
@@ -86,9 +108,8 @@ Les opérateurs
   - Trouvez sur internet une liste de fonctions built-in Postgres et essayez en quelques unes
   - Notez vos essais, résultats et surtout: vos observations personnelles
 
-
 Les fonctions
--
+<br>
 - `SUM()`, eg. `SELECT SUM(1, 2, 3)`
 - `AVG()`, eg. `SELECT AVG(1, 2, 3)`
 - `CONCAT()`, eg. `SELECT CONCAT('abc', ' ', 'def')`
@@ -100,33 +121,28 @@ Les fonctions
 Exercice
 -
 Opérations de base (sans stockage de données):
-- `SELECT 1 + 2`
-- `SELECT 1 + 'A'`
-- `SELECT CONCAT('A', 'B')`
-- `SELECT CONCAT('A', CAST(1 AS TEXT))`
-- `SELECT AVG(2, 4)`
-- `SELECT AVG(2, '4')`
-- `SELECT AVG(2, CAST('4' AS INTEGER))`
+- `SELECT 1+1;`
+- ...
 
 Opérations sur la *structure de données*:
 - `CREATE DATABASE mydatabase`
 - List databases (dans `psql`: `\l`)
 - Select database (dans `psql`: `\c mydatabase`)
-- `CREATE TABLE personne (id SERIAL, name TEXT)`
+- `CREATE TABLE personne (id SERIAL PRIMARY KEY, name TEXT)`
 - List tables (dans `psql`: `\d` ou `\dt`)
 - Describe table (dans `psql`: `\d personne`)
 
-Opérations sur les *données* (peuplement):
-- `INSERT INTO personne (name) VALUES ('Mon Nom')`
-- `INSERT INTO personne (name) VALUES ('Ton Nom')`
-- `INSERT INTO personne (name) VALUES ('Son Nom')`
+Opérations sur les *données* (peuplement du contenu):
+- `INSERT INTO personne (name) VALUES ('Name 1')`
+- `INSERT INTO personne (name) VALUES ('Nom 2')`
+- `INSERT INTO personne (name) VALUES ('Näme 3')`
 
 Interrogation des données:
 - `SELECT * FROM personne`
-- `SELECT * FROM personne WHERE name = 'Mon Nom'`
-- `SELECT * FROM personne WHERE name = 'Mon Nom' OR name = 'Ton Nom'`
-- `SELECT * FROM personne WHERE name LIKE 'Mon'`
-- `SELECT * FROM personne WHERE name LIKE 'Mon%'`
+- `SELECT * FROM personne WHERE name = 'Name 1'`
+- `SELECT * FROM personne WHERE name = 'Name 1' OR name = 'Nom 2'`
+- `SELECT * FROM personne WHERE name LIKE 'Name'`
+- `SELECT * FROM personne WHERE name LIKE 'Name%'`
 - `SELECT * FROM personne WHERE name LIKE '%'`
 - `SELECT * FROM personne WHERE name LIKE 'Mon%' OR name LIKE 'Ton%'`
 - `SELECT * FROM personne WHERE NOT name LIKE 'Son%'`

@@ -1,22 +1,41 @@
 Bienvenue au cours Infrastructures de données !
 -
-Suite à votre cours "De la donnée à l'information", vous avez ici l'occasion de voir les bases théoriques *et pratiques* de comment mettre en place une infrastructure de données, stocker et manipuler vos *données relationnelles* à l'aide d'un *SGBD* et l'architecture système y relative.
-
-Acquis nécessaires:
-- Bases de modélisation de données relationnelles
-- Bases du langage SQL
-
-Objectifs du cours:
-- Connaître la problématique générale des infrastructures de données et du stockage de l’information en fonction des différents types de données.
-- Maîtriser la transformation de la modélisation conceptuelle de données dans un modèle physique.
-- Maîtriser les bases de l’administration d’une base de données relationnelles.
-- S’initier aux principes de bases liées à la sécurité des infrastructures de données: contrôle d’accès, sauvegarde
-- Connaître les problématiques liées à l’optimisation d’une base de données relationnelles dans le contexte d’une application Web.
-Pratiquer la mise en place d’une base de données relationnelle.
-
-Imbrication des connaissances permettant la mise en place d'une *infrastructure de données*:
+Voici un modèle de l'imbrication des connaissances permettant la mise en place d'un *système d'information*, par exemple une application web:
 <br><br>![Imbrication des connaissances](img/acquis-necessaires.drawio.png)
 
+Suite à votre cours "De la donnée à l'information", vous avez ici l'occasion de voir les bases théoriques *et pratiques* de comment mettre en place une infrastructure de données, stocker et manipuler vos *données relationnelles* à l'aide d'un *SGBD* et l'architecture système y relative.
+
+
+Méthodologie
+-
+Pour ce cours, appliquons la philosohie Agile - nous avançons par étapes, *de manière itérative* 
+par exploration des éléments fondamentaux qui composent une *infrastructure d'information*.
+
+La *manière itérative* signifie que nous faisons des allers-retours entre différents domaines - comme un maître d'ouvrage tourne autour de son oeuvre. Typiquement, nous transitons régulièrement entre le *conceptuel (diagramme de classe)* et *l'implémentation (SQL)*.
+
+
+Cheatsheet
+-
+Il vous est demandé de produire une cheatsheet contenant
+- Les structures principales du SGBDR concernant le stockage logique des données
+    <br>*💡 typiquement: définition et articulation de database, schema, table, column, type, constrint, index, etc.*
+- Les éléments du language SQL que nous avons couramment pratiqué en cours
+    <br>*💡 typiquement: CREATE, DROP, \l, \c, \d, INSERT INTO, INT, SERIAL, NOT NULL, PRIMARY KEY, SELECT FROM, WHERE, OR, LIKE, etc.*
+
+Le but de cette cheatsheet est de:
+- Etre fonctionnelle
+    <br>*💡 typiquement: vous devez tester tout ce que vous écrivez sur la sheet*
+- Contenir un résumé des éléments et pratiques vues en cours
+    <br>*💡 une excellente préparation pour l'examen et entaîner votre capacité à *faire la différence entre* ce qui est *indispensable*, *important*, *utile*, *secondaire*, *inutile*, etc.*
+- Présenter le bon niveau de détail approprié
+    <br>*💡 un ingénieur maitrise le niveau de détail de chaque élément choisi, en fonction de la fréquence d'utilisation ou sa criticité pour le fonctionnement du modèle de données*
+
+Le format, le style et le choix du contenu vous est laissé à votre goût, la lisibilité et l'aspect *actionnable* sont prioritaires.
+
+<!--
+Exemples de cheatsheets:
+- ...todo: add an example cheatsheet for 1. structures (diagrams) and 2. language (SQL) 
+-->
 
 Documentation
 -
@@ -29,7 +48,7 @@ Documentation
   <br>https://docs.postgresql.fr/
 
 - Ouvrage PostgreSQL - Administration et exploitation de vos bases de données (4e édition)
-  <br>PGSQL-AEBD, dont vous avez un accès gratuit à la version numérique depuis le site (avec vos accès HEIG-VD)
+  <br>PGSQL-AEBD, accès gratuit à la version numérique depuis le site (avec vos accès HEIG-VD)
   <br>https://bibliotheques.hes-so.ch/eni/?library_guid=57357e0f-027e-477a-a5b4-be62075eb7fc
 
 - Descriptifs HEIG-VD
@@ -43,5 +62,39 @@ Dates:
 - Mercredi 17 avril 2024 (3 classes en même temps, avec surveillants)
 
 Calcul de la note finale:
-- 2 tests à 50%
-- Bonus 0.4 pour tuto perso
+- 2 tests comptant pour 1/2 chacun, composés de:
+  - n Questions QCM
+  - 1..n Questions ouvertes
+- Bonus 0.4 pour *[cheatsheet](#cheatsheet)* perso, dont la réalisation peut vous aider à intégrer la connaissance du cours
+
+Philosophie et hints:
+- Vous êtes testés sur votre capacité à sythétiser la connaissance qui vous est transmise
+    <br>*💡 tout comme en cuisine, vous ne devez pas apprendre la recette par cœur, mais identifier est mémoriser les points d'articulation fondamentaux de chaque ingrédient, ici le contenu du cours, donné oralement et sur support ainsi que les documents référencés*
+- Limiter l'apprentissage par cœur: seulement les fondamentaux minimaux:
+    <br>*💡 tout comme dans la modélisation de la donnée, s'intéresser d'abord à la structure de la connaissance, ensuite au contenu*
+- Pratiquer chaque semaine les éléments vus en cours
+    <br>*💡 tout comme dans la musculation ou la diète, on ne change pas son métabolisme vite la nuit d'avant la compétition ou l'été - par exemple, 2x 30 minutes par semaine apporte la fluidité nécessaire pour réussir l'examen*
+- Faire un répertoire de définition de chaque *terme en italique* dans ce support de cours - ils concernent souvent (mais pas tout le temps) des points d'*articulation* fondamentaux liés à la connaissance de infrastructures de données.
+
+
+Niveau du cours
+-
+Acquis nécessaires:
+- Bases de modélisation de données relationnelles
+- Bases du langage SQL
+
+Objectifs de la fiche de cours:
+- Connaître la problématique générale des infrastructures de données et du stockage de l’information en fonction des différents types de données.
+- Maîtriser la transformation de la modélisation conceptuelle de données dans un modèle physique (SQL).
+- Maîtriser les bases de l’administration d’une base de données relationnelles.
+- S’initier aux principes de bases liées à la sécurité des infrastructures de données: contrôle d’accès, sauvegarde
+- Connaître les problématiques liées à l’optimisation d’une base de données relationnelles dans le contexte d’une application Web.
+- Pratiquer la mise en place d’une base de données relationnelle.
+
+
+<!--
+---
+Merci
+- Claude P: pour la base, l'articulation et la structure du cours
+- Student A: pour l'idée de la cheatsheet perso
+-->

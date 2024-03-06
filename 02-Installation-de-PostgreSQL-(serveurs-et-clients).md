@@ -90,6 +90,8 @@ Comparaison: Bare metal - Virtual Machine - Container (Docker):
  -->
 
 
+<!-- 
 Take Away
 =
 ...todo
+-->

@@ -1,29 +1,31 @@
-Un *modèle de données relationnel* vu dans la séance précédente implique des *structures* et des *types de données*:
-- Structure de données: Tout ce qui concerne la composition et l'agencement des *entités* et des *relations*
-- Types de données: Tout ce qui concerne le contenu des *champs* des *entités* et des *relations*
-
-On parle de modélisation:
-1. Conception: Par exemple, le *modèle Entité-Relation*
-1. Implémentation: Le *modèle Relationnel*
-
-Modèles *Entité-Relation* vs. *Relationnel*
-<br>...todo: diagram ER -> Relational
-<br>Note: Ce modèle est simplifié et minimalisé pour se focaliser sur les différences entre les 2 modélisations - observez que la *cardinalité* des relations sont omises.
-
-
-Import des données d'exemple
+Niveau d'approches
 -
-Nous importons le jeu d'exemple afin de pratiquer l'utilisation du langage SQL sur Postgres.
+Pour *élaborer un modèle de données* et ensuite *l'implémenter*, nous avons besoin de passer par des niveaux de détail successifs - qu'il est éventuellement une bonne idée de consigner dans une documentation de projet:
+- Documents **conceptuels**: vue d'avion (diagramme de classes)
+- Documents **de travail**: détails importants uniquement (diagramme relationnel)
+- Documents **d'implémentation**: tous les détails (code SQL)
 
-A nous de jouer:
-- Inspectons le jeu de données dans le répertoire [/data du dépôt github](../blob/main/data)
+Au niveau *opérationnel*, un SGBDR comme Postgres exécute un *moteur logiciel* qui gère nos *modèles de données relationnels* qui sont ceux qui contiennent nos *structures de données* et nos *données* (c-à-d le vrai contenu).
+- Structure de données: Tout ce qui concerne la structure des *tables*, leurs *colonnes* et leur *type*, leur agencement et les *relations* entre ces *tables*
+- Données: Tout ce qui concerne les données elles-mêmes, 
+
+On peut ici aussi parler de *niveau de détail*:
+- Global: La Conception: Par exemple, le *modèle entité-relation*, *Diagramme de classes*
+- Local: L'Implémentation: Par exemple, le SGBDR Postgres et son implémentation des standards du concept de données relationnel, le commandes SQL pour manipuler les *structures* et les *données*.
 
 
-A vous de jouer:
-- [Population du jeu de données d'exemple](../blob/main/infra) pour les 2 environnements
-  - Expliquez ce qui s'est passé par une liste d'étape sous forme de bullet-points, dont vous choisissez le niveau de granularité.
+Dans notre cas
+-
+Nous tournons un *SGBDR Postgres version 16* qui possède sa propre *implémentation* fonctionnelle
+de gestion de *données relationnelles* et du *language SQL* permettant de les manipuler. Cette implémentation respecte les *standards* de *modèles relationnels* et de *language SQL*.
 
-- Populez la base de données avec le jeu de données d'exemple [en suivant les instruction pratiques](../blob/main/infra)
-- Essayez des requêtes SQL de type SELECT sur le jeu de données
-  - `SELECT * FROM customer;`
-  - `SELECT COUNT(*) FROM customer;`
+
+Dérivation des modèles
+-
+Dans la session précédente, nous avons vu le *niveau implémentation* c'est à dire le *langage SQL* et *l'exécution de requêtes* par *le moteur Postgres*.
+
+A l'aide de quelques exemples minimalistes, nous allons démontrer tout le *workflow* pour passer d'un *diagramme de classes (niveau conceptuel)* au *code SQL (niveau implémentation)* pour faire réellement fonctionner notre système.
+
+Cela se passe ici: https://github.com/damiencorpataux/infradon1/tree/main/examples
+
+Si vous n'êtes pas présent à cette séance, il vous est fortement recommendé de la rattraper en communiquant avec vos collègues - une grande quantité de connaissance est transmise par la pratique ce jour-là.
