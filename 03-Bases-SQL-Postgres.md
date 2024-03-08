@@ -6,9 +6,7 @@ Les *tables* peuvent être organisées par projet dans une *database*, éventuel
 
 Entre les *tables*, il y a des *relations* qui sont à la base du concept de *données relationnelles*.
 
-<!-- TODO: Diagram of what contains what, as drawn during the lesson -->
-
-Dans Postgres, nous trouverons notamment les éléments suivants:
+Dans Postgres, nous trouverons notamment les objets suivants:
 - **Database**: Unité racine d'un ensemble de données (personnes, clients, commandes, paiements, etc.), les databases sont cloisonnées et n'ont pas accès entre elles
 - **Schema**: Permet de séparer les *tables* en groupes sémantiquement cohérents - nous utilisons uniquement le schéma par défaut `public`
 - **Table**: Permet de définir un *entité* et ses *champs* (terme relationnel: les *colonnes*)
@@ -17,6 +15,9 @@ Dans Postgres, nous trouverons notamment les éléments suivants:
 - **Relation**: Unité liant une ou plusieurs *tables*
 - **Constraint**: Unité permettant le contrôle des données lors de la modification de données 
 - **Index**: Unité permettant d'accélérer l'interrogation des données
+
+![Data objects in Postgres](img/postgres-objects-hierarchy.drawio.png)
+
 
 Les opérations CRUD
 -
