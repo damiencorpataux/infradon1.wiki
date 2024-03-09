@@ -75,7 +75,8 @@ Philosophie et hints:
 - Pratiquer chaque semaine les éléments vus en cours
     <br>*💡 tout comme dans la musculation ou la diète, on ne change pas son métabolisme vite la nuit d'avant la compétition ou l'été - par exemple, 2x 30 minutes par semaine apporte la fluidité nécessaire pour réussir l'examen*
 - Faire un répertoire de définition de chaque *terme en italique* dans ce support de cours - ils concernent souvent (mais pas tout le temps) des points d'*articulation* fondamentaux liés à la connaissance de infrastructures de données.
-
+- Vous êtes aussi testés sur votre capacité à être cohérent dans vos choix et expliquer losque vous avez fait des exceptions
+    <br>*💡 tout comme en cuisine, eh bien... on ne mélange pas le sel et le sucre (ok on le fait, mais pas n'importe comment)
 
 Niveau du cours
 -
