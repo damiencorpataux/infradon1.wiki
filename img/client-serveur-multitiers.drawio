@@ -1,0 +1,79 @@
+<mxfile host="Electron" modified="2024-03-09T15:32:48.856Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/23.1.5 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="rHvZNHwx9wcfHwg52LAZ" version="23.1.5" type="device">
+  <diagram name="Page-1" id="vuUI5vWqk-OpkHKBiTfX">
+    <mxGraphModel dx="1026" dy="693" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ou46ylfI93EB_M4YSMxn-19" value="Serveurs tiers&lt;br style=&quot;font-size: 24px;&quot;&gt;(Wordwide)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;verticalAlign=bottom;spacing=37;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="380" y="550" width="460" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-1" value="Serveurs locaux" style="rounded=1;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=top;spacing=10;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="425" y="40" width="380" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-2" value="Client (PC/Mac/Mobile)" style="rounded=1;whiteSpace=wrap;html=1;horizontal=1;verticalAlign=top;spacing=10;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="370" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-3" value="Navigateur" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="85" y="110" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-4" value="HTTP&lt;br&gt;(Web)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="170" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-5" value="Websocket" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="230" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-6" value="QUIC" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="290" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-7" value="DNS" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="450" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-8" value="HTTP&lt;br&gt;(Web)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="455" y="110" width="330" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-10" value="DBMS&lt;br&gt;(Postgres)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-14" value="API&lt;br&gt;(eg. Traduction)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="625" y="630" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-15" value="Logique Applicative" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="475" y="170" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-16" value="Moteur&lt;br&gt;&lt;br&gt;Javascript/HTML" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="115" y="170" width="100" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-17" value="DNS&lt;br&gt;(Bind)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="650" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-18" value="DHCP" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="450" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-20" value="Reddis&lt;br&gt;(Cache)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-21" value="Proxy&lt;br&gt;(Cache)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="440" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-11" value="DB Connector&lt;br&gt;(Postgres)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="210" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-12" value="HTTP&lt;br&gt;(curl)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="625" y="210" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-22" value="Routeur DSL/FTTH Local" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="570" width="370" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-23" value="DHCP" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="650" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-24" value="Proxy DNS" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="650" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ou46ylfI93EB_M4YSMxn-25" value="NAS&lt;br&gt;(Stockage)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="440" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
