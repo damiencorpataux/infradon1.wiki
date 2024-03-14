@@ -1,3 +1,5 @@
+Rappel SQL
+-
 Résumé d'une requête SQL `SELECT`
 -
 Structure d'une *requête SQL* de type `SELECT`:

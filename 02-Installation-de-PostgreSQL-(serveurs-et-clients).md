@@ -12,6 +12,9 @@ Dans notre cas d'utilisation, nous avons un ou plusieurs clients qui se connecte
 
 ![Architecture client/serveur](img/architecture-client-serveur.drawio.png)
 
+Entre le client et le serveur se produisent des cycles d'interactions, c'est-à-dire des cycles requête-réponse:
+![Cycle requête client-serveur](img/client-server-request-cycle.drawio.png)
+
 <!-- ![Architecture client/serveur](https://upload.wikimedia.org/wikipedia/commons/d/db/Modèle-client-serveur.svg)
 <br>Source: Wikimedia -->
 
