@@ -1,4 +1,4 @@
-Client, Serveur... Connection à distance... Development, testing, staging, production...
+Client, Serveur... Requête, réponse... Protocoles de communication...
 
 Architecture client/serveur
 -
@@ -64,7 +64,7 @@ Donc:
 - Raison:
   <br>Tout le monde développe et teste son code dans son environnement de *développement* pour ensuite le déployer dans l'environnement de *production*. 
 
-Nous verrons cette notion d'*environnements* plus en détail dans une session suivante.
+Nous verrons cette notion d'*environnements* plus en détail lorsque nous utiliserons l'*environnement de production*, c'est à dire le serveur `pingouin.heig-vd.ch`.
 
 ![Exemple d'un modèle d'environnements de déploiement](img/deployment-environments.png)
 <br>Source: https://tinaeldevresse.eu/fr/blog/deployment-environments

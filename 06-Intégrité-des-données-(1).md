@@ -1,0 +1,3 @@
+- Intégrité référentielle et clés étrangères (FKeys)
+- Les **contraintes de colonnes**
+- Les **contraintes de tables**

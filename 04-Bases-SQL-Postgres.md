@@ -22,7 +22,7 @@ Dans Postgres, nous trouverons notamment les objets suivants:
 Les opérations CRUD
 -
 Nous parlons d'opérations CRUD pour
-- **Create**: créer des entités
+- **Create**: créer des entités (`CREATE` ou `INSERT INTO`)
 - **Read**: lire le contenu des entités, ou les lister
 - **Update**: modifier le contenu des entités
 - **Delete**: supprimer le contenu du entités
@@ -73,9 +73,6 @@ Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous ut
   - ...et tous les autres composants d'une *requête SQL* pour *interrogation des données*:
     <br>https://www.postgresql.org/docs/7.1/queries.html
 
-A vous de jouer:
-- Cherchez sur le web des tutoriaux vous permettant d'essayer ces instructions et d'en comprendre le fonctionnement
-
 
 Elements de base
 -
@@ -118,8 +115,13 @@ Les fonctions
   - Trouvez sur le web une liste de fonctions built-in dans Postgres, leurs définition et usage - et essayez en quelques unes
   - Notez vos essais, résultats et surtout: vos observations personnelles
 
+Structure vs. Contenu
+-
+Notez que nous pouvons classer les commandes SQL en deux groupes:
+- La partie structure: `CREATE`, `ALTER`, `DROP`
+- La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
 
-Exercice
+Exercice: Bases
 -
 Opérations de base (sans stockage de données):
 - `SELECT 1+1;`
@@ -149,6 +151,13 @@ Interrogation des données:
 - `SELECT * FROM personne WHERE NOT name LIKE 'Son%'`
 - `SELECT COUNT(*) FROM personne`
 - `SELECT string_agg(name, ', ') FROM personne`
+
+
+Exercice: Dérivation des modèles
+-
+A l'aide de quelques exemples minimalistes, nous allons démontrer tout le *workflow* pour passer d'un *diagramme de classes (niveau conceptuel)* au *code SQL (niveau implémentation)* pour faire réellement fonctionner notre service SGBDR.
+
+Votre serviteur va vous proposer différents diagrammes, tirés des [exemples du cours](../blob/main/examples), que nous allons *dériver* pour les *implémenter* au niveau SQL.
 
 
 Take Away

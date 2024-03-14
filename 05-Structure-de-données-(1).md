@@ -1,3 +1,10 @@
+Dans la session précédente, nous avons la dérivation de diagrammes de classes jusqu'au *niveau implémentation* c'est à dire le *langage SQL* et *l'exécution de requêtes* par *le moteur Postgres*.
+
+Nous allons maintenant voir deux *primitives structurelle SQL* couramment utilisées: les VIEW et les INDEX.
+
+Mais tout d'abord un petit rappel pratique.
+
+
 Rappel: Résumé d'une requête SQL `SELECT`
 -
 Structure d'une *requête SQL* de type `SELECT`:
@@ -8,19 +15,14 @@ Structure d'une *requête SQL* de type `SELECT`:
 Rappel: Les jointures `JOIN`
 -
 Nous avons 4 variantes de jointures: 
-<div style="background-color:white; text-align:center">
-    <img src="img/sql-join-inner.png">
-    <img src="img/sql-join-left.png">
-    <img src="img/sql-join-right.png">
-    <img src="img/sql-join-full-outer.png">
-    <br>Source: https://www.w3schools.com/sql/sql_join.asp
-</div>
+![SQL Joins](img/sql-joins.png)
+<br>Source: https://www.w3schools.com/sql/sql_join.asp
 
-Il est important de voir la nature combinatoire du moteur SQL:
-<br>`SELECT * FROM person, status` nous retourne toutes les combinaisons possibles entre les lignes de la table `person` et celles de la table `status`.
+Concernant les clauses JOIN, il est important de voir la nature combinatoire du moteur SQL:
+<br>`SELECT * FROM person, status` nous retourne toutes les combinaisons possibles entre les lignes de la table `person` et celles de la table `status`. Vérifiez par vous-même sur votre Postgres local.
 
 Afin de faire la jointure, nous pouvons exprimer
-<br>`SELECT * FROM person, status WHERE person.status_id = status.id` afin de ne retourner que les lignes satisfaisant la condition WHERE, c'est-à-dire les lignes de `status` qui correspondent à la valeur de `person.status_id`.
+<br>`SELECT * FROM person, status WHERE person.status_id = status.id` afin de ne retourner que les lignes satisfaisant la condition WHERE, c'est-à-dire les lignes de `status` qui correspondent à la valeur de `person.status_id`. Vérifiez par vous-mêmes.
 
 Ainsi, les 2 requêtes suivantes donnent le même résultat, elle sont équivalentes mais l'une indique clairement que nous voulons faire une jointure (JOIN) tandis que pour l'autre, nous devons deviner (WHERE).
 - `SELECT * FROM person, status WHERE person.status_id = status.id`
@@ -30,15 +32,15 @@ Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le 
 - `EXPLAIN SELECT * FROM person, status WHERE person.status_id = status.id`
 - `EXPLAIN SELECT * FROM person JOIN status ON person.status_id = person.status_id`
 
-Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes.
+Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
 
 
 SQL Manipulation de données: INSERT, UPDATE, DELETE
 -
-...todo: plusieurs moyens d'insérer les données (unitaire, transaction overview, bulk, pg_import)
+...todo: plusieurs moyens d'insérer les données (unitaire avec INSERT INTO, transaction overview, bulk, pg_import)
 
 
-Les vues
+Les VIEW
 -
 En SQL, les vues permettent de factoriser une requête SQL afin de la réutiliser. Pour ce faire, nous déclarons une vue:
 ```
@@ -57,21 +59,31 @@ Ensuite, nous pouvons interroger cette vue:
 SELECT * FROM view_person_status;
 ```
 
-Une vue se comporte comme une table, nous pouvons donc filter, order, grouper, joindre:
+Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.:
 - `SELECT * FROM view_person_status WHERE status_id = 1`
 - `SELECT * FROM view_person_status ORDER BY status_id DESC`
 - `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
-- `SELECT * FROM view_person_status JOIN rel_message ON rel_message.`
-    JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_person_status.id
-    JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_source = view_person_status.id
+- `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
+- `SELECT * FROM view_person_status JOIN rel_message ON rel_message
+  JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_person_status.id
+  JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_source = view_person_status.id`
 
+Les INDEX
+-
+Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colonnes sur lesquelles nous appliquons des clauses WHERE.
 
-Exercice
+A vous de jouer:
+- Trouver des explications sur le fonctionnement d'un INDEX, les différentes sortes d'INDEX, etc.
+- Ajouter 1'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
+
+Les SEQUENCES
+-
+Démonstrations.
+
+Exercice: Import des données d'exemple
 -
 Nous allons importer un *gros modèle de données* pour *expérimenter* avec les éléments de *requêtage SQL* que nous avons vu jusqu'ici.
 
-Import des données d'exemple
--
 Nous importons le jeu d'exemple afin de pratiquer l'utilisation du langage SQL sur Postgres.
 
 A nous de jouer:
@@ -85,6 +97,11 @@ A vous de jouer:
 - Essayez des requêtes SQL de type SELECT sur le jeu de données
   - `SELECT * FROM customer;`
   - `SELECT COUNT(*) FROM customer;`
+
+- Comprenons la base de données et jouons un peu avec
+  - Examiner le contenu des fichiers à importer
+  - Extraire le *diagramme relationnel* avec `PgAmin4`
+  - Lister les tables et voir leur description (`\l`, `\d`, `\d table`)
 
 
 Si vous n'êtes pas présent à cette séance, il vous est fortement recommendé de la rattraper en communiquant avec vos collègues - pour avoir le jeu de données d'exemple que nous sommes susceptibles d'utiliser ces prochaines séances pour pratiquer, expérimenter et se démontrer comment fonctionne le *moteur Postgres*.
