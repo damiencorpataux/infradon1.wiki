@@ -17,8 +17,7 @@ On peut ici aussi parler de *niveau de détail*:
 Dans notre cas
 -
 Nous tournons un *SGBDR Postgres version 16* qui possède sa propre *implémentation* fonctionnelle
-de gestion de *données relationnelles* et du *language SQL* permettant de les manipuler. Cette implémentation respecte les *standards* de *modèles relationnels* et de *language SQL*.
-
+de gestion de *données relationnelles* et du *langage SQL* permettant de les manipuler. Cette implémentation respecte les *standards* de *modèles relationnels* et de *langage SQL* ([histoire de la norme SQL](https://fr.wikipedia.org/wiki/Structured_Query_Language#Historique)).
 
 
 Exemple minimaliste complet
