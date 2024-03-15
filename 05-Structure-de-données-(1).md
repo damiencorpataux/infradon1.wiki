@@ -8,7 +8,7 @@ Mais tout d'abord un petit rappel pratique.
 Rappel: Résumé d'une requête SQL `SELECT`
 -
 Structure d'une *requête SQL* de type `SELECT`:
-<br>![Requête SQL](https://learnsql.com/blog/sql-query-basic-elements/1.jpg)
+<br>![Requête SQL SELECT](img/sql-select.png)
 <br>Source: https://learnsql.com/blog/sql-query-basic-elements/
 
 
@@ -33,6 +33,23 @@ Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le 
 - `EXPLAIN SELECT * FROM person JOIN status ON person.status_id = person.status_id`
 
 Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
+
+💡 Maintenant traduisez chaque type de clause JOIN (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`) en clause `SELECT ... WHERE ...`, par exemple:
+- `RIGHT JOIN`: `SELECT FROM a, b WHERE a.id = b.a_id OR b IS NULL`
+
+
+Les quotes (guillemets)
+-
+Il est important de comprendre la partie syntaxe SQL concernant la signification des guillemets (quotes). En effet, le *moteur SQL Postgres* interprète les différents guillemets de manière bien précise (`'`, `"` et `` ` ``).
+
+Démonstration:
+1. `CREATE TABLE test (insert TEXT COMMENT 'On ne peut pas utiliser un mot-clé SQL comme nom de table')`
+1. `CREATE TABLE test (`insert` TEXT COMMENT 'Mais on peut le mettre entre guillemets (quotes)')`
+1. `DROP TABLE test`
+1. `CREATE TABLE test ("insert" TEXT` COMMENT 'Ca marche aussi')
+1. `INSERT INTO test (insert) VALUES ('Il faut échapper (escape) l\'apostrophe')`
+1. `INSERT INTO test (insert) VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne")`
+1. `DROP TABLE test`
 
 
 SQL Manipulation de données: INSERT, UPDATE, DELETE
@@ -78,7 +95,11 @@ A vous de jouer:
 
 Les SEQUENCES
 -
-Démonstrations.
+Démonstrations, par exemple:
+- `INSERT INTO contacts (name) VALUES ('Inséré sans spécifier l\'id')`
+- `INSERT INTO contacts (name) VALUES ('Inséré sans spécifier l\'id')`
+- ``
+
 
 Exercice: Import des données d'exemple
 -
