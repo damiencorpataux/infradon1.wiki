@@ -18,29 +18,27 @@ Dans Postgres, nous trouverons notamment les objets suivants:
 
 ![Data objects in Postgres](img/postgres-objects-hierarchy.drawio.png)
 
-
-Les opérations CRUD
+Les objets dans Postgres (structure)
 -
-Nous parlons d'opérations CRUD pour
-- **Create**: créer des entités (`CREATE` ou `INSERT INTO`)
-- **Read**: lire le contenu des entités, ou les lister
-- **Update**: modifier le contenu des entités
-- **Delete**: supprimer le contenu du entités
+Postgres met donc à disposition un ensemble d'*objets* qui nous permettent d'*implémenter la structure* de notre base de données, en fonction du *modèle de données* que nous avons conceptualisé en amont.
 
-Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous utilisons des *instructions SQL* (ou *SQL statements*):
-
-**Databases**
-- `CREATE DATABASE`: Créer base de données
+### Databases
+- `\c` ou `\connect` (dans `psql`): Changer la base de données active (celle où on est en train de travailler)
+- `\l` ou `\list` (dans `psql`): Lister les bases de données existantes
   <br>https://www.postgresql.org/docs/current/sql-createdatabase.html
-- `\list` ou `\l` (dans `psql`): Lister les bases de données existantes
+- `\d`: Lister les table de la database active
+- `\d <table>`: Lister le détail d'une table (colonnes et types, contraintes, index, etc.)
+- `CREATE DATABASE`: Créer base de données
   <br>https://www.postgresql.org/docs/current/sql-createdatabase.html
 - `ALTER DATABASE`: Modifier les paramètres d'une base de données (ceci influence sont comportement et son fonctionnement)
   <br>https://www.postgresql.org/docs/current/sql-alterdatabase.html
 - `DROP DATABASE`: Supprimer une base de données
   <br>https://www.postgresql.org/docs/current/sql-dropdatabase.html
-- `\connect` (dans `psql`): Changer la base de données active (celle où on est en train de travailler)
+- `pg_dump -U postgres -t 'contact' --schema-only micromessenger` (depuis un shell système): Obtenir la description SQL d'une table
+- `pg_dump -U postgres --schema-only micromessenger` (depuis un shell système): Obtenir la définition SQL d'une database
+- `pg_dump -U postgres --schema-only micromessenger` (depuis un shell système): Obtenir la description SQL d'une database et toutes ses données
 
-**Tables**
+### Tables
 - `CREATE TABLE`: Créer
   <br>https://www.postgresql.org/docs/current/sql-createtable.html
 - `\d` (dans `psql`): Lister
@@ -49,19 +47,79 @@ Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous ut
 - `DROP TABLE`: Supprimer
   <br>https://www.postgresql.org/docs/current/sql-droptable.html
 
-**Données**
+### Les types de colonnes
+<br>
+Au sens large, un *type de donnée* définit la manière dont une donnée va être encodée (en binaire) lors de son insertion dans un système numérique - ici un *SGBDR*.
+
+Parmi les types les plus répandus, nous avons par exemple:
+- Booléen (`BOOLEAN`)
+- Nombre entier (`SMALLINT`, `INTEGER`, `BIGINT`)
+- Nombre à virgule flottante (`NUMERIC`)
+- Chaine de caractère à longueur variable (`VARCHAR`)
+- Chaine de caractère à longueur arbitraire (`TEXT`)
+- Séquqnce (`SERIAL`), nombre auto-incrémenté utilisé pour les clés primaire
+
+### Les qualifieurs de colonnes
+- `PRIMARY KEY`: Traîte la colonne comme PRIMARY KEY: notamment, applique une index UNIQUE sur la colonne
+- `FOREIGN KEY <definition>`: Applique une contraine de type FOREIGN KEY sur la colonne
+- `NOT NULL`: Applique une containe NOT NULL sur la colonne (la colonne ne peut pas contenir une valeur `NULL`)
+- `DEFAULT <value>`: Assigne une valeur par défaut sur la colonne (appliquée lorsque `INSERT INTO` ne spécifie pas de valeur pour la colonne)
+- `CONSTRAINT <definition>`: Ajoute
+- `UNIQUE`: Crée un index UNIQUE sur la colonne
+- Il existe une multitude de qualifiers:
+  <br>https://www.postgresql.org/docs/7.2/sql-createtable.html
+
+Par exemple:
+```sql
+CREATE TABLE contact (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    status_id INTEGER DEFAULT 1,
+    CONSTRAINT status_id FOREIGN KEY(status_id) REFERENCES status(id)
+)
+```
+
+
+Dans Postgres, nous trouvons:
+- Les types *built-in*: intégrés nativement au système
+  - https://www.postgresql.org/docs/current/datatype.html
+- Les types personalisé: définissable par le language PL/SQL, que nous ne verrons pas dans ce cours
+  - Par exemple, PostGIS (type géographiques)
+    <br>https://postgis.net/documentation/getting_started/
+
+### Les opérateurs
+- `+`, eg. `SELECT 1+1`
+- `-`, eg. `SELECT 10-1`
+- `*`, eg. `SELECT 2*2`
+- `/`, eg. `SELECT 10/2`
+- `^`, eg. `SELECT 3^2`
+  - Trouvez sur internet une liste de fonctions built-in Postgres et essayez en quelques unes
+  - Notez vos essais, résultats et surtout: vos observations personnelles
+
+### Les fonctions
+- `SUM()`, eg. `SELECT SUM(1, 2, 3)`
+- `AVG()`, eg. `SELECT AVG(1, 2, 3)`
+- `CONCAT()`, eg. `SELECT CONCAT('abc', ' ', 'def')`
+- `COUNT()`, eg. `SELECT COUNT(*) FROM table`
+  - Trouvez sur le web une liste de fonctions built-in dans Postgres, leurs définition et usage - et essayez en quelques unes
+  - Notez vos essais, résultats et surtout: vos observations personnelles
+
+
+Manipulation des données (contenu)
+-
+### Actions sur les données
 - `INSERT INTO table VALUES (...)`: Créer un enregistrement
   <br>https://www.postgresql.org/docs/current/sql-insert.html
 - `DELETE FROM table WHERE ...`: Supprimer un ou plusieurs enregistrements
   <br>https://www.postgresql.org/docs/current/sql-delete.html
-- `UPDATE table WHERE ...`: Modifier 
+- `UPDATE table SET ... WHERE ...`: Modifier un ou plusieurs enregistrements
   <br>https://www.postgresql.org/docs/current/sql-update.html
-- Condition:
+- Condition (sinon postgres applique l'action sur toute la table):
   - `WHERE`
     <br>https://www.postgresql.org/docs/7.1/queries.html
     <br>https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/
 
-**Interrogation, requêtage**
+### Interrogation, requêtage
 - Statement: `SELECT`
   <br>https://www.postgresql.org/docs/current/sql-select.html
   - Table source: `FROM`
@@ -74,58 +132,21 @@ Afin de *créer*, *peupler* et *interroger* notre *modèle de données*, nous ut
     <br>https://www.postgresql.org/docs/7.1/queries.html
 
 
-Elements de base
--
-Les types
-<br>
-Au sens large, un *type de donnée* définit la manière dont une donnée va être encodée (en binaire) lors de son insertion dans un système numérique - ici un *SGBDR*.
-
-Parmi les types les plus répandus, nous avons par exemple:
-- Booléen (`BOOLEAN`)
-- Nombre entier (`SMALLINT`, `INTEGER`, `BIGINT`)
-- Nombre à virgule flottante (`NUMERIC`)
-- Chaine de caractère à longueur variable (`VARCHAR`)
-- Chaine de caractère à longueur arbitraire (`TEXT`)
-- Séeuqnce (`SERIAL`), nombre auto-incrémenté utilisé pour les clés primaire
-
-Dans Postgres, nous trouvons:
-- Les types *built-in*: intégrés nativement au système
-  - https://www.postgresql.org/docs/current/datatype.html
-
-- Les types personalisé: définissable par le language PL/SQL, que nous ne verrons pas dans ce cours
-  - Par exemple, PostGIS (type géographiques)
-    <br>https://postgis.net/documentation/getting_started/
-
-Les opérateurs
-<br>
-- `+`, eg. `SELECT 1+1`
-- `-`, eg. `SELECT 10-1`
-- `*`, eg. `SELECT 2*2`
-- `/`, eg. `SELECT 10/2`
-- `^`, eg. `SELECT 3^2`
-  - Trouvez sur internet une liste de fonctions built-in Postgres et essayez en quelques unes
-  - Notez vos essais, résultats et surtout: vos observations personnelles
-
-Les fonctions
-<br>
-- `SUM()`, eg. `SELECT SUM(1, 2, 3)`
-- `AVG()`, eg. `SELECT AVG(1, 2, 3)`
-- `CONCAT()`, eg. `SELECT CONCAT('abc', ' ', 'def')`
-- `COUNT()`, eg. `SELECT COUNT(*) FROM table`
-  - Trouvez sur le web une liste de fonctions built-in dans Postgres, leurs définition et usage - et essayez en quelques unes
-  - Notez vos essais, résultats et surtout: vos observations personnelles
-
 Structure vs. Contenu
 -
 Notez que nous pouvons classer les commandes SQL en deux groupes:
 - La partie structure: `CREATE`, `ALTER`, `DROP`
 - La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
 
+
 Exercice: Bases
 -
 Opérations de base (sans stockage de données):
 - `SELECT 1+1;`
-- ...
+- `SELECT SUM(1, 1);`
+- `SELECT CONCAT('1' || '1');`
+- `SELECT CONCAT('1' || 1);` - lisez bien le message d'erreur
+- etc...
 
 Opérations sur la *structure de données*:
 - `CREATE DATABASE mydatabase`

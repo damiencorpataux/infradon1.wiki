@@ -60,7 +60,7 @@ SQL Manipulation de données: INSERT, UPDATE, DELETE
 Les VIEW
 -
 En SQL, les vues permettent de factoriser une requête SQL afin de la réutiliser. Pour ce faire, nous déclarons une vue:
-```
+```sql
 CREATE VIEW view_person_status
     SELECT
         person.id AS id,
@@ -72,7 +72,7 @@ CREATE VIEW view_person_status
 ```
 
 Ensuite, nous pouvons interroger cette vue:
-```
+```sql
 SELECT * FROM view_person_status;
 ```
 

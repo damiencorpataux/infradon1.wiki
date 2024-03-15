@@ -48,10 +48,10 @@ Prenons le temps d'expérimenter le dialogue client-serveur en mode "bas-niveau"
 - Faire une requête HTTP en CLI, avec le client HTTP `curl`:
   <br>`curl -v http://perdu.com/`
 - Faire une requête HTTP en CLI, à la main avec un terminal, par exemple `telnet`:
-  ```
+  ```s
   telnet perdu.com 80
   ```
-  ```
+  ```s
   Trying 104.21.5.178...
   Connected to perdu.com.
   Escape character is '^]'.
