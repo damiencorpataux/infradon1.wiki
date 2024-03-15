@@ -5,14 +5,14 @@ Nous allons maintenant voir deux *primitives structurelle SQL* couramment utilis
 Mais tout d'abord un petit rappel pratique.
 
 
-Rappel: Résumé d'une requête SQL `SELECT`
+Rappel: Requêtes SQL `SELECT`
 -
 Structure d'une *requête SQL* de type `SELECT`:
 <br>![Requête SQL SELECT](img/sql-select.png)
 <br>Source: https://learnsql.com/blog/sql-query-basic-elements/
 
 
-Rappel: Les jointures `JOIN`
+Rappel: SQL `JOIN`
 -
 Nous avons 4 variantes de jointures: 
 ![SQL Joins](img/sql-joins.png)
@@ -34,30 +34,50 @@ Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le 
 
 Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
 
-💡 Maintenant traduisez chaque type de clause JOIN (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`) en clause `SELECT ... WHERE ...`, par exemple:
+💡 Maintenant traduisez chaque type de clause JOIN (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`)
+<br>en clause `SELECT ... WHERE ...`, par exemple:
 - `RIGHT JOIN`: `SELECT FROM a, b WHERE a.id = b.a_id OR b IS NULL`
 
 
 Les quotes (guillemets)
 -
-Il est important de comprendre la partie syntaxe SQL concernant la signification des guillemets (quotes). En effet, le *moteur SQL Postgres* interprète les différents guillemets de manière bien précise (`'`, `"` et `` ` ``).
+Il est important de comprendre la partie syntaxe SQL concernant la signification des guillemets (quotes). En effet, le *moteur SQL Postgres* interprète les différents guillemets (`'`, `"` et `` ` ``) de manière bien précise.
 
 Démonstration:
 1. `CREATE TABLE test (insert TEXT COMMENT 'On ne peut pas utiliser un mot-clé SQL comme nom de table')`
-1. `CREATE TABLE test (`insert` TEXT COMMENT 'Mais on peut le mettre entre guillemets (quotes)')`
-1. `DROP TABLE test`
-1. `CREATE TABLE test ("insert" TEXT` COMMENT 'Ca marche aussi')
-1. `INSERT INTO test (insert) VALUES ('Il faut échapper (escape) l\'apostrophe')`
-1. `INSERT INTO test (insert) VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne")`
-1. `DROP TABLE test`
+2. `CREATE TABLE test (`\`insert\`` TEXT COMMENT 'Mais on peut le mettre entre guillemets (quotes)')`
+3. `DROP TABLE test`
+4. `CREATE TABLE test ("insert" TEXT COMMENT 'Ca marche aussi')`
+5. `INSERT INTO test (insert) VALUES ('Il faut échapper (escape) l\'apostrophe')`
+6. `INSERT INTO test (insert) VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne")`
+7. `DROP TABLE test`
 
 
-SQL Manipulation de données: INSERT, UPDATE, DELETE
+Rappel: SQL Contenu: `INSERT INTO` & Cie
 -
-...todo: plusieurs moyens d'insérer les données (unitaire avec INSERT INTO, transaction overview, bulk, pg_import)
+Il y a plusieurs moyens d'insérer des données. Nous allons utiliser pour l'instant `INSERT INTO`:
+
+Pour insérer insérer un enregistrement unique:
+```sql
+INSERT INTO <table> (<colonnes-csv>) VALUES (<values-csv>)
+```
+
+Pour insérer insérer des enregistrements multiples:
+```sql
+INSERT INTO <table> (<colonnes-csv>) VALUES
+  (<values-csv>),
+  (<values-csv>),
+  ...
+  (<values-csv>);
+```
+
+Nous verrons, dans les sessions ultérieures, les autres moyens d'insérer des données:
+- En groupe avec l'instruction SQL `TRANSACTION`
+- En masse avec l'instruction SQL `COPY`
+- En masse avec les *commandes CLI* `pg_dump` et `pg_restore`, à exécuter dans *shell système* (*bash*, *zsh* ou *powershell*)
 
 
-Les VIEW
+Les `VIEW`
 -
 En SQL, les vues permettent de factoriser une requête SQL afin de la réutiliser. Pour ce faire, nous déclarons une vue:
 ```sql
@@ -76,16 +96,29 @@ Ensuite, nous pouvons interroger cette vue:
 SELECT * FROM view_person_status;
 ```
 
-Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.:
+Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.
+
+Essayez avec le modèle de données de l'[exercice `01-contacts-model.sql`]((../blob/main/example/01-contacts-model.sql)):
 - `SELECT * FROM view_person_status WHERE status_id = 1`
+
 - `SELECT * FROM view_person_status ORDER BY status_id DESC`
+
 - `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
+
 - `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
+
 - `SELECT * FROM view_person_status JOIN rel_message ON rel_message
   JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_person_status.id
   JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_source = view_person_status.id`
 
-Les INDEX
+- Faites une requête SQL de base sur la table `view_person_status` et ajouter successivement les clauses et fonctions ci-dessus: `WHERE`, `JOIN`, `GROUP BY`, `ORDER BY`
+  <br>Pouvez-vous expliquer ce qui se passe derrière, dans le moteur SQL de Postgres, pour chacune de ces requêtes ?
+
+- Maintenant, préfixez chacune des requêtes successives que vous avez produites avec l'instruction `EXPLAIN`
+<br>Pour chaque requête expliquez au professeur ce que vous lisez, à tour de role pour chaque requête
+
+
+Les `INDEX`
 -
 Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colonnes sur lesquelles nous appliquons des clauses WHERE.
 
@@ -93,12 +126,39 @@ A vous de jouer:
 - Trouver des explications sur le fonctionnement d'un INDEX, les différentes sortes d'INDEX, etc.
 - Ajouter 1'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
 
-Les SEQUENCES
+Les `SEQUENCE`
 -
-Démonstrations, par exemple:
-- `INSERT INTO contacts (name) VALUES ('Inséré sans spécifier l\'id')`
-- `INSERT INTO contacts (name) VALUES ('Inséré sans spécifier l\'id')`
-- ``
+A vous de jouer: voyez par vous-même. Par exemple:
+- `CREATE TABLE test (id SERIAL, name NOT NULL)`
+  <br>Que se passe-t-il ici ?
+
+- `\d`
+  <br>Que comprenez vous ici ?
+
+- `\d test`
+  <br>Qu'est-ce que c'est ceci ?
+
+- `\d test_id_seq`
+  <br>Qu'est-ce que c'est cela ?
+
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+  <br>Que se passe-t-il ici ?
+  <br>By the way, pourquoi le `\'` ? Est-ce nécessaire ? Si oui, pourquoi ?
+
+- `INSERT INTO test (id, name) VALUES (2, 'Inséré en spécifiant l\'id')`
+  <br>Que se passe-t-il là ?
+
+- `SELECT * FROM test`
+  <br>Quels mécanismes ont été actionner pour produire cet état des choses ?
+
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+  <br>Que s'est-il passé ici ?
+
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+  Que s'est-il passé là ?
+
+- `DROP TABLE test`
+  Pourquoi fait-on ceci ?
 
 
 Exercice: Import des données d'exemple
@@ -120,9 +180,10 @@ A vous de jouer:
   - `SELECT COUNT(*) FROM customer;`
 
 - Comprenons la base de données et jouons un peu avec
-  - Examiner le contenu des fichiers à importer
-  - Extraire le *diagramme relationnel* avec `PgAmin4`
-  - Lister les tables et voir leur description (`\l`, `\d`, `\d table`)
+  - Examiner le contenu des [fichiers à importer](../blob/main/data/)
+  - Lister les tables et voir leur description (`\l`, `\d`, `\d <table>`)
+  - Extraire le *diagramme relationnel* avec `PgAmin4` - trouvez comment sur un moteur de recherche !
 
 
+---
 Si vous n'êtes pas présent à cette séance, il vous est fortement recommendé de la rattraper en communiquant avec vos collègues - pour avoir le jeu de données d'exemple que nous sommes susceptibles d'utiliser ces prochaines séances pour pratiquer, expérimenter et se démontrer comment fonctionne le *moteur Postgres*.

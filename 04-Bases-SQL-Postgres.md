@@ -4,21 +4,41 @@ Un SGBDR comme Postgres permet de gérer des *données relationnelles*. Ces donn
 
 Les *tables* peuvent être organisées par projet dans une *database*, éventuellement sous-organisés via des *schemas*. Ce sont les *schémas* qui contiennent directement les *tables* qui contiennent nos précieuses données.
 
-Entre les *tables*, il y a des *relations* qui sont à la base du concept de *données relationnelles*.
+Entre les *tables*, il y a des *relations* sous forme de *clés étrangères* qui sont à la base du concept de *données relationnelles*. Dans Postgres, chacun de ces élément est un *objet*.
 
+Pour actionner le tout, c'est à dire créer une `DATABASE` et des `TABLES` contenant des `COLUMN`s, pour ensuite y `INSERT INTO` des données, nous utilisons: des *instructions SQL*.
+
+
+Les objets de Postgres
+-
 Dans Postgres, nous trouverons notamment les objets suivants:
-- **Database**: Unité racine d'un ensemble de données (personnes, clients, commandes, paiements, etc.), les databases sont cloisonnées et n'ont pas accès entre elles
-- **Schema**: Permet de séparer les *tables* en groupes sémantiquement cohérents - nous utilisons uniquement le schéma par défaut `public`
-- **Table**: Permet de définir un *entité* et ses *champs* (terme relationnel: les *colonnes*)
-- **Column**: Unité représentant un *champs* d'une entité
-- **Type**: Unité définissant el type de donnée contenu dans un *colonne* (booléen, numérique, caractère, chaîne de caractère, etc.)
-- **Relation**: Unité liant une ou plusieurs *tables*
-- **Constraint**: Unité permettant le contrôle des données lors de la modification de données 
-- **Index**: Unité permettant d'accélérer l'interrogation des données
+- `DATABASE`: Objet racine d'un ensemble de données (personnes, clients, commandes, paiements, etc.), les databases sont cloisonnées et n'ont pas accès entre elles
+
+- `SCHEMA`: Objet permettant de séparer les *tables* en groupes sémantiquement cohérents - nous utilisons uniquement le schéma par défaut `public`
+
+- `TABLE`: Permet de définir un *entité* et ses *champs* (terme relationnel: les *colonnes*)
+
+- `COLUMN`: Objet représentant un *champs* d'une entité
+
+- `TYPE`: Objet définissant el type de donnée contenu dans un *colonne* (booléen, numérique, caractère, chaîne de caractère, etc.)
+
+- `FOREIGN KEY`: Objet créant une *référence vers* une autre *colonne* - d'une autre *table*, ou de la même table pour créer une *récusrivité (!)*
+
+- `CONSTRAINT`: Objet permettant le contrôle des données lors de la modification de données 
+
+- `INDEX`: Objet permettant d'accélérer l'interrogation des données
 
 ![Data objects in Postgres](img/postgres-objects-hierarchy.drawio.png)
 
-Les objets dans Postgres (structure)
+
+Structure vs. Contenu
+-
+Notez que nous pouvons classer les commandes SQL en deux groupes:
+- La partie structure: `CREATE`, `ALTER`, `DROP`
+- La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
+
+
+Les instructions SQL: Structure
 -
 Postgres met donc à disposition un ensemble d'*objets* qui nous permettent d'*implémenter la structure* de notre base de données, en fonction du *modèle de données* que nous avons conceptualisé en amont.
 
@@ -79,13 +99,11 @@ CREATE TABLE contact (
 )
 ```
 
-
 Dans Postgres, nous trouvons:
 - Les types *built-in*: intégrés nativement au système
-  - https://www.postgresql.org/docs/current/datatype.html
+  <br>Doc technique: https://www.postgresql.org/docs/current/datatype.html
 - Les types personalisé: définissable par le language PL/SQL, que nous ne verrons pas dans ce cours
-  - Par exemple, PostGIS (type géographiques)
-    <br>https://postgis.net/documentation/getting_started/
+  <br>Par exemple, PostGIS (type géographiques): https://postgis.net/documentation/getting_started/
 
 ### Les opérateurs
 - `+`, eg. `SELECT 1+1`
@@ -105,7 +123,7 @@ Dans Postgres, nous trouvons:
   - Notez vos essais, résultats et surtout: vos observations personnelles
 
 
-Manipulation des données (contenu)
+Les instructions SQL: Contenu
 -
 ### Actions sur les données
 - `INSERT INTO table VALUES (...)`: Créer un enregistrement
@@ -130,13 +148,6 @@ Manipulation des données (contenu)
     <br>https://www.postgresql.org/docs/current/tutorial-join.html
   - ...et tous les autres composants d'une *requête SQL* pour *interrogation des données*:
     <br>https://www.postgresql.org/docs/7.1/queries.html
-
-
-Structure vs. Contenu
--
-Notez que nous pouvons classer les commandes SQL en deux groupes:
-- La partie structure: `CREATE`, `ALTER`, `DROP`
-- La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
 
 
 Exercice: Bases
@@ -184,3 +195,7 @@ Votre serviteur va vous proposer différents diagrammes, tirés des [exemples du
 Take Away
 =
 ...todo
+
+
+---
+Si vous n'êtes pas présent à cette séance, il vous est fortement recommendé de la rattraper en communiquant avec vos collègues - une grande quantité de connaissance est transmise par la pratique ce jour-là.

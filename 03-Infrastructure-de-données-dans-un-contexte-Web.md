@@ -1,3 +1,6 @@
+Avant de nous focaliser sur les détail du SGBD PostgreSQL et son *moteur SQL*, prenons un peu d'altitude pour avoir une vue d'avion, et atterrissons progressivement dans les détails du serveur PostgreSQL.
+
+
 Niveaux d'approches
 -
 Pour *élaborer un modèle de données* et ensuite *l'implémenter*, nous avons besoin de passer par des niveaux de détail successifs - qu'il est éventuellement une bonne idée de consigner dans une documentation de projet:
@@ -13,20 +16,33 @@ On peut ici aussi parler de *niveau de détail*:
 - Global: La Conception: Par exemple, le *modèle entité-relation*, *Diagramme de classes*
 - Local: L'Implémentation: Par exemple, le SGBDR Postgres et son implémentation des standards du concept de données relationnel, le commandes SQL pour manipuler les *structures* et les *données*.
 
+Pareil pour approcher système complet, par exemple une Application Web, Mobile ou encore un *gros système d'information multi-tiers et distribué*:
+- Global: Nous pouvons voir son fonctionnement global, nous représenter les interactions entre les différents *composants* du système - vu d'avion sans nous attarder dans les détails et cas particuliers
+- Local: Nous pouvons focaliser (scoper) sur un *composant* ou un *sous-composant* pour analyser le détail, les cas particuliers dans les fonctionnement de chaque élément, etc.
+
 
 Dans notre cas
 -
 Nous tournons un *SGBDR Postgres version 16* qui possède sa propre *implémentation* fonctionnelle
 de gestion de *données relationnelles* et du *langage SQL* permettant de les manipuler. Cette implémentation respecte les *standards* de *modèles relationnels* et de *langage SQL* ([histoire de la norme SQL](https://fr.wikipedia.org/wiki/Structured_Query_Language#Historique)).
 
+Ceci implique cela: nous devons donc dériver nos *diagrammes relationnels* vers du *code SQL* en respectant les spécifications d'implémentation *Postgres*, c-à-d la *documentation technique*, c-à-d la manière dont Postgres *inerprète* le *langage SQL* que nous lui donnons à *exécuter*.
 
-Exemple minimaliste complet
+Pour cela, nous pouvons partir sur quelques exemples de bases de données en SQL. Nous allons commencer par voir l'ensemble des composant d'un *système d'information* **minimaliste**. Il fonctionne correctement en respectant les *protocoles* (*HTML*, *JS*, *HTTP*, *SQL*), mais n'est pas viable en production car il n'*implémente aucune sécurité*, ni *tenue de charge*.
+
+
+Exemple minimaliste complet (POC/MVP)
 -
 Monter un service de bases de données n'a de sens que si il est utilisé, c'est-à-dire qu'un client s'y connecte pour *consommer ce service*. Votre service SGBDR fait partie d'un tout.
 
-A l'aide d'un exemple minimaliste, nous allons démontrer les composants d'une Webapp et les interactions qu'il existe entre eux.
+A l'aide d'un exemple minimaliste, nous allons démontrer les composants d'une Webapp et les interactions qu'il existe entre eux. Cette Webapp est à l'état de POC, voire MVP:
+- POC: Proof of concept
+- MVP: Minimal viable product
 
-Votre serviteur va vous faire la démo d'une App Web: https://github.com/damiencorpataux/infradon1/tree/main/examples
+### Explication
+Votre serviteur va vous faire la démo d'une App Web: https://github.com/damiencorpataux/infradon1/tree/main/examples.
+
+Mais d'abord, explications *vue d'avion*, voici un schéma de composants de l'App Web. Laissez-moi vous raconter:
 <br><br>![Good Grade architecture](https://raw.githubusercontent.com/wiki/damiencorpataux/infradon1/img/goodgrade-architecture.drawio.png)
 
 Donc, un client peut faire partie d'un service consommé par un autre service (chaîne de couples clients-serveur), comme dans les [applications d'exemple](https://github.com/damiencorpataux/infradon1/tree/main/examples) que nous avons vues:
@@ -159,12 +175,14 @@ Vous devez comprendre ce qui se passe, particulièrement ce qui se passe du poin
 
 - Comprendre que n *clients* peuvent se connecter via le réseau (ou directement via le *socket unix*) et *exécuter* des *instructions SQL*
 
-- Comprendre qu'il existe plusieurs types de clients:
+- Comprendre qu'il existe plusieurs types de *clients PostgreSQL*:
   - Le logiciel `psql`, avec une *interface utilisateur* sous forme de *ligne de commande* (*CLI*)
 
   - Le logiciel *PgAdmin4*, avec une *interface utilisateur* sous forme *graphique* (*GUI*)
 
-  - Les librairies afin de créer un *client postgres* au sein de code *Java*, *PHP* ou *Python* (utilisé dans les *back-end*, ici le *service HTTP*)
+  - Les librairies afin de créer un *client postgres* au sein de code *Java*, *PHP* ou *Python* (utilisé pour monter un *back-end*)
+    - ici, notre *service HTTP* écrit en bash, qui utilise simplement la commande CLI `psql`)
+    - voici un exemple de librairie en Python: https://www.psycopg.org/psycopg3/docs/basic/usage.html
 
   - La mécanique des choses et des protocoles:
     - Le *front-end*, c-à-d l'interface utilisateur de l'*application web* µessenger, c-à-d votre nativateur (qui *exécute* la *logique applicative* écrite en *Javscript*) ne peut pas interagir avec les données en *accédant* (en discutant) directement au *service SGBDR*
@@ -178,4 +196,6 @@ Vous devez comprendre ce qui se passe, particulièrement ce qui se passe du poin
 - Nous avons aussi utilisé *différents niveaux* de détail pour nous expliquer ce que se passe (la mécanique des choses). Vous imaginez bien, il ne faut pas apprendre par coeur le *dialogue HTTP* pour l'examen, mais vous devez avoir une idée de quoi il est fait.
   <br>En revanche, pour le dialogue entre `psql` et le *service Postgres*, la seule bonne préparation pour l'examen et de le pratiquer.
 
+
+---
 Si vous n'êtes pas présent à cette séance, il vous est fortement recommendé de la rattraper en communiquant avec vos collègues - une grande quantité de connaissance est transmise par la pratique ce jour-là.
