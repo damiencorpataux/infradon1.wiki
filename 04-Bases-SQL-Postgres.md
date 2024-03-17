@@ -37,6 +37,8 @@ Notez que nous pouvons classer les commandes SQL en deux groupes:
 - La partie structure: `CREATE`, `ALTER`, `DROP`
 - La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
 
+![SQL Structure vs. Contenu](img/sql-structure-vs-content.drawio.png)
+
 
 Les instructions SQL: Structure
 -
@@ -184,6 +186,8 @@ Interrogation des données:
 - `SELECT COUNT(*) FROM personne`
 - `SELECT string_agg(name, ', ') FROM personne`
 
+Toutes les commandes SQL:
+- https://www.postgresql.org/docs/current/sql-commands.html
 
 Exercice: Dérivation des modèles
 -

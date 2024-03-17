@@ -1,0 +1,40 @@
+<mxfile host="Electron" modified="2024-03-17T14:05:14.226Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.4 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" etag="hMG-1gS2ffYuTgHjubuG" version="24.0.4" type="device">
+  <diagram name="Page-1" id="SNGADAl94E4Txf2WgvTM">
+    <mxGraphModel dx="1026" dy="693" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="QUxgpUmkKEFfElpezuRd-1" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;SQL Structure&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;spacingTop=-4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="360" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-4" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;SQL Contenu&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=3;verticalAlign=top;spacingTop=-4;" vertex="1" parent="1">
+          <mxGeometry x="440" y="40" width="360" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-7" value="CREATE&lt;div style=&quot;font-size: 18px; line-height: 220%;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 18px; line-height: 220%;&quot;&gt;ALTER&lt;/div&gt;&lt;div style=&quot;font-size: 18px; line-height: 220%;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 18px; line-height: 220%;&quot;&gt;DROP&lt;/div&gt;" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="55" y="90" width="130" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-8" value="DATABASE&lt;div style=&quot;line-height: 150%;&quot;&gt;TABLE ...&lt;/div&gt;&lt;div style=&quot;line-height: 150%;&quot;&gt;INDEX ...&lt;br&gt;ROLE/USER ...&lt;br&gt;FUNCTION ...&lt;br&gt;TRIGGER ...&lt;/div&gt;&lt;div style=&quot;line-height: 150%;&quot;&gt;...&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="195" y="90" width="195" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-11" value="&lt;div&gt;SELECT ... FROM&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;INSERT INTO&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;UPDATE&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;DELETE FROM&lt;/div&gt;" style="text;html=1;align=right;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="455" y="90" width="90" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-12" value="&amp;lt;table&amp;gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="555" y="90" width="75" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-13" value="JOIN ...&lt;div&gt;WHERE ...&lt;/div&gt;&lt;div&gt;ORDER BY ...&lt;/div&gt;&lt;div&gt;GROUP BY ...&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="640" y="90" width="150" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-14" value="&lt;div&gt;(...) VALUES (...)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="640" y="190" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-15" value="&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;SET ...&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;WHERE ...&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="640" y="240" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="QUxgpUmkKEFfElpezuRd-16" value="&lt;div&gt;WHERE ...&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;spacing=5;fillColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="640" y="310" width="150" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
