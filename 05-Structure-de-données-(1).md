@@ -34,9 +34,10 @@ Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le 
 
 Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
 
-💡 Maintenant traduisez chaque type de clause JOIN (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`)
+💡 Maintenant traduisez chaque type de clause `JOIN` (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`)
 <br>en clause `SELECT ... WHERE ...`, par exemple:
-- `RIGHT JOIN`: `SELECT FROM a, b WHERE a.id = b.a_id OR b IS NULL`
+- `RIGHT JOIN`: `SELECT FROM t1, t2 WHERE t1.id = t2.a_id OR t2 IS NULL`
+- `LEFT JOIN`: ...
 
 
 Les quotes (guillemets)
@@ -44,13 +45,13 @@ Les quotes (guillemets)
 Il est important de comprendre la partie syntaxe SQL concernant la signification des guillemets (quotes). En effet, le *moteur SQL Postgres* interprète les différents guillemets (`'`, `"` et `` ` ``) de manière bien précise.
 
 Démonstration:
-1. `CREATE TABLE test (insert TEXT COMMENT 'On ne peut pas utiliser un mot-clé SQL comme nom de table')`
-2. `CREATE TABLE test (`\`insert\`` TEXT COMMENT 'Mais on peut le mettre entre guillemets (quotes)')`
-3. `DROP TABLE test`
-4. `CREATE TABLE test ("insert" TEXT COMMENT 'Ca marche aussi')`
-5. `INSERT INTO test (insert) VALUES ('Il faut échapper (escape) l\'apostrophe')`
-6. `INSERT INTO test (insert) VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne")`
-7. `DROP TABLE test`
+1. `CREATE TABLE test espace (name espace TEXT NOT NULL);`
+1. `CREATE TABLE 'test espace' ('name espace' TEXT NOT NULL);`
+1. `CREATE TABLE "test espace" ("name espace" TEXT NOT NULL);`
+1. `INSERT INTO 'test espace' ('name espace') VALUES ('Il faut échapper (escape) l''apostrophe');`
+1. `INSERT INTO "test espace" ("name espace") VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne ou une table");`
+1. `INSERT INTO "test espace" ("name espace") VALUES ('Il faut échapper (escape) l''apostrophe');`
+1. `DROP TABLE "test espace";`
 
 
 Rappel: SQL Contenu: `INSERT INTO` & Cie
@@ -141,20 +142,20 @@ A vous de jouer: voyez par vous-même. Par exemple:
 - `\d test_id_seq`
   <br>Qu'est-ce que c'est cela ?
 
-- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l''id')`
   <br>Que se passe-t-il ici ?
-  <br>By the way, pourquoi le `\'` ? Est-ce nécessaire ? Si oui, pourquoi ?
+  <br>By the way, le `''` ? Est-ce nécessaire ? Si oui, pourquoi ?
 
-- `INSERT INTO test (id, name) VALUES (2, 'Inséré en spécifiant l\'id')`
+- `INSERT INTO test (id, name) VALUES (2, 'Inséré en spécifiant l''id')`
   <br>Que se passe-t-il là ?
 
 - `SELECT * FROM test`
   <br>Quels mécanismes ont été actionner pour produire cet état des choses ?
 
-- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l''id')`
   <br>Que s'est-il passé ici ?
 
-- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l\'id')`
+- `INSERT INTO test (name) VALUES ('Inséré sans spécifier l''id')`
   Que s'est-il passé là ?
 
 - `DROP TABLE test`
