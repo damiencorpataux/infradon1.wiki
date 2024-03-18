@@ -70,7 +70,6 @@ Postgres met donc à disposition un ensemble d'*objets* qui nous permettent d'*i
   <br>https://www.postgresql.org/docs/current/sql-droptable.html
 
 ### Les types de colonnes
-<br>
 Au sens large, un *type de donnée* définit la manière dont une donnée va être encodée (en binaire) lors de son insertion dans un système numérique - ici un *SGBDR*.
 
 Parmi les types les plus répandus, nous avons par exemple:

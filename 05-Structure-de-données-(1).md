@@ -97,6 +97,8 @@ Ensuite, nous pouvons interroger cette vue:
 SELECT * FROM view_person_status;
 ```
 
+L'usage d'une `VIEW` peut améliorer les performances des requêtes y relatives, car le SGBDR Postgres peut faire *cache* sur ces objets. 
+
 Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.
 
 Essayez avec le modèle de données de l'[exercice `01-contacts-model.sql`]((../blob/main/example/01-contacts-model.sql)):
@@ -126,6 +128,7 @@ Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colon
 A vous de jouer:
 - Trouver des explications sur le fonctionnement d'un INDEX, les différentes sortes d'INDEX, etc.
 - Ajouter 1'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
+
 
 Les `SEQUENCE`
 -
