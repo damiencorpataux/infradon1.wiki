@@ -1,5 +1,3 @@
-Soyez là !
-
 Exercices à préparer
 -
 Pour cette séance, vous avez eu des exercices à prépaper:
@@ -9,12 +7,25 @@ Pour cette séance, vous avez eu des exercices à prépaper:
 
 ### 02-micromessenger
 
-- Transformez la déclaration de la table `contact` pour déclarer la `CONSTRAINT` `status_id` sur la même ligne que la déclaration de la *colonne* `status_id`
+Vous faites partie de la team DB d'un projet de messagerie et vous reçevez une implémentation SQL produite par la team Conception. Le Product Owner vous transmet les souhaits de la team Produit.
 
-- Il est décidé qu'il ne peut pas y avoir de doublon dans les valeurs de la colonne `name` de la table `contact`, et ceci de manière *case-insensitive* - c'est-à-dire que les valeurs `Alice` et `alice` sont considérées comme doublons.
+- Commencez un peu par regarder les erreurs, oublis ou ce qui peut être amélioré.
+
+- Transformez la déclaration de la table `contact` pour déclarer la *colonne* `status_id` en tant que `FOREIGN KEY` en une ligne
+
+- Il est décidé qu'il ne peut pas y avoir de doublon dans les valeurs de la colonne `name` de la table `contact`, et ceci de manière *case-insensitive* - c'est-à-dire que les valeurs `Alice` et `alice` sont considérées comme doublons
 <br>Modifiez la colonne concernée en conséquence
 
+- Faites en sorte que la vue `view_contacts` retourne les contacts par ordre alphabétique sur le nom du contact
+
+- Faites en sorte que, lors de la création d'un contact, une colonne `creation` contienne le `TIMESTAMP` du moment de la création du contact
+
+- Faites en sorte qu'un message puisse être envoyé à tout le monde
+
+- De la part du Product Owner, vous n'avez pas reçu de précision concernant la possibilité d'envoyer un message à soi-même, que faites-vous ?
+
 - Ajoutez la notion de groupe dans le modèle de données, et créez la `VIEW view_group_messages` qui fait le joint entre les messages, les groups, les contacts et status
+  - Elaborez 2 modèle différentes d'implémenter cette fonctionnalité dans le modèle de données
 
 - Ajoutez la notion de status de message en créant la `TABLE message_status` comme catalogue pour contenir le jeu de status possibles (received, read, deleted, etc.), et modifiez les vues `view_messages` et `view_group_messages` afin d'inclure le status des messages
 
