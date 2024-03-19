@@ -121,6 +121,15 @@ Essayez avec le modèle de données de l'[exercice `01-contacts-model.sql`]((../
 <br>Pour chaque requête expliquez au professeur ce que vous lisez, à tour de role pour chaque requête
 
 
+Les `MATERIALIZED VIEWS`
+-
+Les *vues matérialisées* sont plus rapides que les *vues* car les données sont pré-calculée. Cependant, les *vues matérialisées* doivent être re-calculées de manière explicite via l'instruction `REFRESH MATERIALIZED VIEW <view_name>` pour que les données soient à jour.
+
+Explications: https://www.postgresqltutorial.com/postgresql-views/postgresql-materialized-views/
+
+A vous de jouer: Vérifiez pratiquement le fonctionnement des vues matérialisées décrites dans le tutoriel ci-dessus.
+
+
 Les `INDEX`
 -
 Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colonnes sur lesquelles nous appliquons des clauses WHERE.
