@@ -19,18 +19,18 @@ Nous avons 4 variantes de jointures:
 <br>Source: https://www.w3schools.com/sql/sql_join.asp
 
 Concernant les clauses JOIN, il est important de voir la nature combinatoire du moteur SQL:
-<br>`SELECT * FROM person, status` nous retourne toutes les combinaisons possibles entre les lignes de la table `person` et celles de la table `status`. Vérifiez par vous-même sur votre Postgres local.
+<br>`SELECT * FROM contact, status` nous retourne toutes les combinaisons possibles entre les lignes de la table `contact` et celles de la table `status`. Vérifiez par vous-même sur votre Postgres local.
 
 Afin de faire la jointure, nous pouvons exprimer
-<br>`SELECT * FROM person, status WHERE person.status_id = status.id` afin de ne retourner que les lignes satisfaisant la condition WHERE, c'est-à-dire les lignes de `status` qui correspondent à la valeur de `person.status_id`. Vérifiez par vous-mêmes.
+<br>`SELECT * FROM contact, status WHERE contact.status_id = status.id` afin de ne retourner que les lignes satisfaisant la condition WHERE, c'est-à-dire les lignes de `status` qui correspondent à la valeur de `contact.status_id`. Vérifiez par vous-mêmes.
 
 Ainsi, les 2 requêtes suivantes donnent le même résultat, elle sont équivalentes mais l'une indique clairement que nous voulons faire une jointure (JOIN) tandis que pour l'autre, nous devons deviner (WHERE).
-- `SELECT * FROM person, status WHERE person.status_id = status.id`
-- `SELECT * FROM person JOIN person ON person.status_id = status.id`
+- `SELECT * FROM contact, status WHERE contact.status_id = status.id`
+- `SELECT * FROM contact JOIN contact ON contact.status_id = status.id`
 
 Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le moteur SQL lors de l'exécution de chacune des requêtes:
-- `EXPLAIN SELECT * FROM person, status WHERE person.status_id = status.id`
-- `EXPLAIN SELECT * FROM person JOIN status ON person.status_id = person.status_id`
+- `EXPLAIN SELECT * FROM contact, status WHERE contact.status_id = status.id`
+- `EXPLAIN SELECT * FROM contact JOIN status ON contact.status_id = contact.status_id`
 
 Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
 
@@ -82,39 +82,80 @@ Les `VIEW`
 -
 En SQL, les vues permettent de factoriser une requête SQL afin de la réutiliser. Pour ce faire, nous déclarons une vue:
 ```sql
-CREATE VIEW view_person_status
+CREATE VIEW view_contact_status AS
     SELECT
-        person.id AS id,
+        contact.id AS id,
         status.id AS status_id,
-        person.name AS name,
+        contact.name AS name,
         status.name AS status_name
-    FROM person
-    JOIN status ON person.status_id = person.status_id;
+    FROM contact
+    JOIN status ON contact.status_id = status.id;
 ```
 
 Ensuite, nous pouvons interroger cette vue:
 ```sql
-SELECT * FROM view_person_status;
+SELECT * FROM view_contact_status;
 ```
 
 L'usage d'une `VIEW` peut améliorer les performances des requêtes y relatives, car le SGBDR Postgres peut faire *cache* sur ces objets. 
 
 Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.
 
-Essayez avec le modèle de données de l'[exercice `01-contacts-model.sql`](../blob/main/examples/01-contacts-model.sql):
-- `SELECT * FROM view_person_status WHERE status_id = 1`
+Essayez avec la structure SQL de l'exercice [`02-micromessenger-model.sql`](../blob/main/examples/02-micromessenger-model.sql):
+- ```sql
+  SELECT *
+  FROM view_contact_status
+  WHERE status_id = 1
+  ```
 
-- `SELECT * FROM view_person_status ORDER BY status_id DESC`
+- ```sql
+  SELECT *
+  FROM view_contact_status
+  ORDER BY status_id DESC
+  ```
 
-- `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
+- ```sql
+  SELECT status_id, status_name, COUNT(status_id)
+  FROM view_contact_status
+  GROUP BY status_id
+  ```
 
-- `SELECT status.id, status.name, COUNT(status_id) FROM view_person_status GROUP BY status_id`
+- ```sql
+  SELECT status_id, status_name, COUNT(status_id)
+  FROM view_contact_status
+  GROUP BY status_id
+  ```
 
-- `SELECT * FROM view_person_status JOIN rel_message ON rel_message
-  JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_person_status.id
-  JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_source = view_person_status.id`
+- ```sql
+  SELECT *
+  FROM view_contact_status
+  JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_contact_status.id
+  JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_destination = view_contact_status.id
+  ```
 
-- Faites une requête SQL de base sur la table `view_person_status` et ajouter successivement les clauses et fonctions ci-dessus: `WHERE`, `JOIN`, `GROUP BY`, `ORDER BY`
+- ```sql
+  SELECT
+    rel_message_source.contact_id_source AS source_contact_id,
+    rel_message_destination.contact_id_destination AS destination_contact_id,
+    rel_message_source.content AS content
+  FROM view_contact_status
+  JOIN rel_message AS rel_message_source ON rel_message_source.contact_id_source = view_contact_status.id
+  JOIN rel_message AS rel_message_destination ON rel_message_destination.contact_id_destination = view_contact_status.id
+  ```
+- ```sql
+  SELECT
+    rel_message.creation AS creation,
+    rel_message.content AS content,
+    view_contact_status_source.id AS contact_id_source,
+    view_contact_status_destination.id AS contact_id_destination,
+    view_contact_status_source.name AS contact_name_source,
+    view_contact_status_destination.name AS contact_name_destination,
+  FROM rel_message
+  JOIN view_contact_status AS view_contact_status_source ON view_contact_status_source.id = rel_message.contact_id_source
+  JOIN view_contact_status AS view_contact_status_destination ON view_contact_status_destination.id = rel_message.contact_id_destination
+  ```
+
+- Faites une requête SQL de base sur la table `view_contact_status` et ajouter successivement les clauses et fonctions ci-dessus: `WHERE`, `JOIN`, `GROUP BY`, `ORDER BY`
   <br>Pouvez-vous expliquer ce qui se passe derrière, dans le moteur SQL de Postgres, pour chacune de ces requêtes ?
 
 - Maintenant, préfixez chacune des requêtes successives que vous avez produites avec l'instruction `EXPLAIN`
@@ -135,7 +176,7 @@ Les `INDEX`
 Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colonnes sur lesquelles nous appliquons des clauses WHERE.
 
 A vous de jouer:
-- Trouver des explications sur le fonctionnement d'un INDEX, les différentes sortes d'INDEX, etc.
+- Trouver des explications sur comment déclarer un `INDEX` sur une colonne
 - Ajouter 1'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
 
 
