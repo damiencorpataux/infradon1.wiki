@@ -79,16 +79,30 @@ Parmi les types les plus répandus, nous avons par exemple:
 - Chaine de caractère à longueur variable (`VARCHAR`)
 - Chaine de caractère à longueur arbitraire (`TEXT`)
 - Séquqnce (`SERIAL`), nombre auto-incrémenté utilisé pour les clés primaire
+  <br>https://www.postgresql.org/docs/current/datatype-numeric.html#DATATYPE-SERIAL
+- Tous les types:
+  <br>https://www.postgresql.org/docs/current/datatype.html
 
 ### Les qualifieurs de colonnes
 - `PRIMARY KEY`: Traîte la colonne comme PRIMARY KEY: notamment, applique une index UNIQUE sur la colonne
+  <br>https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS
+  <br>Exemple: ``
 - `FOREIGN KEY <definition>`: Applique une contraine de type FOREIGN KEY sur la colonne
+  <br>https://www.postgresql.org/docs/current/tutorial-fk.html
+  <br>Exemple: `status_id INTEGER REFERENCES status(id)`
 - `NOT NULL`: Applique une containe NOT NULL sur la colonne (la colonne ne peut pas contenir une valeur `NULL`)
+  <br>https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL
+  <br>Exemple: `name TEXT NOT NULL`
 - `DEFAULT <value>`: Assigne une valeur par défaut sur la colonne (appliquée lorsque `INSERT INTO` ne spécifie pas de valeur pour la colonne)
-- `CONSTRAINT <definition>`: Ajoute
+  <br>https://www.postgresql.org/docs/current/ddl-default.html
+  <br>Exemple: `name TEXT DEFAULT 'Anonymous'`
 - `UNIQUE`: Crée un index UNIQUE sur la colonne
+  <br>https://www.postgresql.org/docs/current/indexes-unique.html
+  <br>Exemple: `name TEXT UNIQUE`
 - Il existe une multitude de qualifiers:
   <br>https://www.postgresql.org/docs/7.2/sql-createtable.html
+  <br>Exemple: `name TEXT NOT NULL UNIQUE DEFAULT 'Anonymous'`
+  <br>Exemple: `status_id INTEGER NOT NULL UNIQUE DEFAULT 1`
 
 Par exemple:
 ```sql

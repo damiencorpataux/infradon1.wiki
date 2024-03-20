@@ -90,7 +90,7 @@ Notez qu'il y a 2 manières de déclarer une contrainte sur une colonne:
 
 Exercice
 -
-Dans les 3 modèles SQL de nos [exemples de cours]((../blob/main/examples)),
+Dans les 3 modèles SQL de nos [exemples de cours](../blob/main/examples),
   - Détectez les `CONSTRAINT` manquantes pour les colones existantes
 
   - Ajoutez les colonnes qui manquent clairement d'une manière évidente - par exemple, `creation` pour toutes les tables - en définissant le `TYPE` et les `CONSTRAINT` appropriés
