@@ -11,6 +11,20 @@ Structure d'une *requête SQL* de type `SELECT`:
 <br>![Requête SQL SELECT](img/sql-select.png)
 <br>Source: https://learnsql.com/blog/sql-query-basic-elements/
 
+#### Notes sur `GROUP BY`:
+
+Avec la clause `GROUP BY`, nous devons utiliser des *fonctions d'aggrégation* sur les colonnes `SELECT`ionnées mais non-groupées, c-à-d non-incluses dans le `GROUP BY`.
+  - Exemples de fonctions d'aggrégation courantes dans Postgres (tuto):
+    <br>https://www.postgresqltutorial.com/postgresql-aggregate-functions/
+    <br>`AVG()`, `COUNT()`, `MAX()`, `MIN()`, `SUM()`
+  - La fonction `STRING_AGG()` (tuto):
+    <br>https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-string_agg-function/
+  - Toutes les fonctions d'aggrégation dans Postgres (regardez la définition de celles que vous avez vues ci-dessus)
+
+Avec la clause `GROUP BY`, si nous ne mettons pas une *fonction d'aggrégation* sur une colonne `SELECT`tionnée, nous devons la mettre dans la clause `GROUP BY`
+
+Regargez ces exemples: https://github.com/damiencorpataux/infradon1/tree/main/examples/sessions/05-group-by.sql
+
 
 Rappel: SQL `JOIN`
 -
@@ -34,10 +48,24 @@ Afin de le vérifier de manière pratique, nous pouvons comparer ce que fait le 
 
 Notez que la suite des opérations effectuées par le moteur est identique pour les 2 requêtes. Vérifiez par vous-même !
 
-💡 Maintenant traduisez chaque type de clause `JOIN` (`LEFT`, `RIGHT`, `INNER`, `FULL OUTER`)
+💡 Maintenant traduisez chaque type de clause `JOIN` (`INNER`, `LEFT`, `RIGHT`, `FULL OUTER`)
 <br>en clause `SELECT ... WHERE ...`, par exemple:
-- `RIGHT JOIN`: `SELECT FROM t1, t2 WHERE t1.id = t2.a_id OR t2 IS NULL`
-- `LEFT JOIN`: ...
+- `INNER JOIN` ou `JOIN`:
+  ```sql
+  SELECT * FROM t1 JOIN t2 ON t1.id = t2.t1_id;
+  SELECT * FROM t1, t2 WHERE t1.id = t2.t1_id;
+  ```
+- `RIGHT JOIN`:
+  ```sql
+  SELECT * FROM t1 RIGHT JOIN t2 ON t1.id = t2.t1_id;
+  SELECT FROM t1, t2 WHERE t1.id = t2.t1_id OR t2.t1_id = NULL
+  ```
+- `LEFT JOIN`:
+  ```sql
+  SELECT * FROM t1 LEFT JOIN t2 ON t1.id = t2.t1_id;
+  SELECT FROM t1, t2 WHERE ...
+  ```
+- `FULL OUTER JOIN`: ...
 
 
 Les quotes (guillemets)
@@ -46,12 +74,14 @@ Il est important de comprendre la partie syntaxe SQL concernant la signification
 
 Démonstration:
 1. `CREATE TABLE test espace (name espace TEXT NOT NULL);`
-1. `CREATE TABLE 'test espace' ('name espace' TEXT NOT NULL);`
-1. `CREATE TABLE "test espace" ("name espace" TEXT NOT NULL);`
-1. `INSERT INTO 'test espace' ('name espace') VALUES ('Il faut échapper (escape) l''apostrophe');`
-1. `INSERT INTO "test espace" ("name espace") VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne ou une table");`
-1. `INSERT INTO "test espace" ("name espace") VALUES ('Il faut échapper (escape) l''apostrophe');`
-1. `DROP TABLE "test espace";`
+2. `CREATE TABLE 'test espace' ('name espace' TEXT NOT NULL);`
+3. `CREATE TABLE "test espace" ("name espace" TEXT NOT NULL);`
+4. `INSERT INTO 'test espace' ('name espace') VALUES ('Il faut échapper (escape) l''apostrophe');`
+5. `INSERT INTO "test espace" ("name espace") VALUES ("Ca s'rait sympa mais ca marche pas: les guillemets, c'est pour désigner une colonne ou une table");`
+6. `INSERT INTO "test espace" ("name espace") VALUES ('Il faut échapper (escape) l''apostrophe');`
+7. `DROP TABLE "test espace";`
+
+A vous: Quelle déduction mnémo-technique faites-vous de ceci ?
 
 
 Rappel: SQL Contenu: `INSERT INTO` & Cie
@@ -72,7 +102,9 @@ INSERT INTO <table> (<colonnes-csv>) VALUES
   (<values-csv>);
 ```
 
-Nous verrons, dans les sessions ultérieures, les autres moyens d'insérer des données:
+Note: *csv* signifie *Comma-Separated Values*: valeurs séparées par des virgules - remplacez les blocs génériques `<...>` par vos termes spécifiques.
+
+Nous verrons plus tard les autres moyens d'insérer des données:
 - En groupe avec l'instruction SQL `TRANSACTION`
 - En masse avec l'instruction SQL `COPY`
 - En masse avec les *commandes CLI* `pg_dump` et `pg_restore`, à exécuter dans *shell système* (*bash*, *zsh* ou *powershell*)
@@ -101,7 +133,7 @@ L'usage d'une `VIEW` peut améliorer les performances des requêtes y relatives,
 
 Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.
 
-Essayez avec la structure SQL de l'exercice [`02-micromessenger-model.sql`](../blob/main/examples/02-micromessenger-model.sql):
+Essayez avec la structure SQL de l'exercice [`02-micromessenger-model.sql`](../blob/main/examples/webapps/02-micromessenger-model.sql):
 - ```sql
   SELECT *
   FROM view_contact_status

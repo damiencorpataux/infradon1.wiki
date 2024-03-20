@@ -206,7 +206,7 @@ Exercice: Dérivation des modèles
 -
 A l'aide de quelques exemples minimalistes, nous allons démontrer tout le *workflow* pour passer d'un *diagramme de classes (niveau conceptuel)* au *code SQL (niveau implémentation)* pour faire réellement fonctionner notre service SGBDR.
 
-Votre serviteur va vous proposer différents diagrammes, tirés des [exemples du cours](../blob/main/examples), que nous allons *dériver* pour les *implémenter* au niveau SQL.
+Votre serviteur va vous proposer différents diagrammes, tirés des [exemples du cours](../blob/main/examples/webapps), que nous allons *dériver* pour les *implémenter* au niveau SQL.
 
 
 Take Away

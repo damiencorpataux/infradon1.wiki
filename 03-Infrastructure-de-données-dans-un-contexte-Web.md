@@ -79,7 +79,7 @@ Donc, un client peut faire partie d'un service consommé par un autre service (c
 
 ### Démonstration
 
-Afin de comprendre ce qui se passe en termes d'interaction, rendez-vous sur le [README du répertoire d'exemples, dans la partie *code* de notre dépot github](../blob/main/examples).
+Afin de comprendre ce qui se passe en termes d'interaction, rendez-vous sur le [README du répertoire d'exemples, dans la partie *code* de notre dépot github](../blob/main/examples/webapps).
 
 
 Votre Misson
