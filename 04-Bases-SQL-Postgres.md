@@ -120,7 +120,9 @@ Dans Postgres, nous trouvons:
 - Les types personalisé: définissable par le language PL/SQL, que nous ne verrons pas dans ce cours
   <br>Par exemple, PostGIS (type géographiques): https://postgis.net/documentation/getting_started/
 
-### Les opérateurs
+### Les opérateurs et comparateurs
+
+Les opérateurs:
 - `+`, eg. `SELECT 1+1`
 - `-`, eg. `SELECT 10-1`
 - `*`, eg. `SELECT 2*2`
@@ -128,6 +130,23 @@ Dans Postgres, nous trouvons:
 - `^`, eg. `SELECT 3^2`
   - Trouvez sur internet une liste de fonctions built-in Postgres et essayez en quelques unes
   - Notez vos essais, résultats et surtout: vos observations personnelles
+
+Les comparateurs:
+- `=`, eg. `SELECT 1=1`
+- `<`, eg. `SELECT 1<2`
+- `>`, eg. `SELECT 2>1`
+- `<=`, eg. `SELECT 1<=2`
+- `>=`, eg. `SELECT 2>=1`
+- `AND` eg. `SELECT 1=1 AND 2=2`
+- `OR` eg. `SELECT 1=1 AND 2=200`
+- `NOT` eg. `SELECT NOT 1=1`
+- `IN`, eg. `SELECT 1 IN (1, 2, 3)`
+
+Exemples complets:
+- `SELECT * FROM contact WHERE id IN (1,2,3)`
+- `SELECT * FROM contact WHERE id IN (1,2,3) OR id > 100`
+- `SELECT * FROM contact WHERE id IN (SELECT id FROM status WHERE id IN (1, 3))`
+
 
 ### Les fonctions
 - `SUM()`, eg. `SELECT SUM(1, 2, 3)`

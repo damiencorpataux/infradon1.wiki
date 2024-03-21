@@ -12,9 +12,11 @@ Dans l'optique de garantir l'intégirté des données, le rôle d'un `TYPE` est 
 Les types font autant partie de la structure que des contraintes. Par exemple, un `INTEGER` est un nombre entier encodé sur 16 bits - si on essaye d'y insérer un texte, on est probablement en train de faire une erreur et on est content que le système nous en empêche.
 
 Exemples courants:
-  - `SERIAL`: Définit la colonne avec un type `INTEGER` *auto-incrémenté*, pour autant qu'on ne spécifie pas de valeur lors d'un `INSERT INTO` - implique la création d'une `SEQUENCE`
-  - `INTEGER`, `INT`, `SMALLINT`, `BIGINT`
-  - `TEXT`, `VARCHAR(<n>)`
+  - `SERIAL`: Définit la colonne avec un type `INTEGER`, la valeur de cette colonne est *auto-incrémentée*, pour autant qu'on ne spécifie pas de valeur lors d'un `INSERT INTO` - implique la création d'une `SEQUENCE`
+  - `INTEGER` ou `INT`, `SMALLINT`, `BIGINT`
+  - `NUMERIC`ou `NUMERIC(<precision>)` ou `NUMERIC(<precision>, <scale>)`
+  - `TEXT`
+  - `VARCHAR(<n>)`
   - `BOOLEAN`
   - `ENUM`
 

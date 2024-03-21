@@ -21,9 +21,9 @@ Avec la clause `GROUP BY`, nous devons utiliser des *fonctions d'aggrégation* s
     <br>https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-string_agg-function/
   - Toutes les fonctions d'aggrégation dans Postgres (regardez la définition de celles que vous avez vues ci-dessus)
 
-Avec la clause `GROUP BY`, si nous ne mettons pas une *fonction d'aggrégation* sur une colonne `SELECT`tionnée, nous devons la mettre dans la clause `GROUP BY`
+Avec la clause `GROUP BY`, si nous ne mettons pas une *fonction d'aggrégation* sur une colonne `SELECT`tionnée, nous devons la mettre dans la clause `GROUP BY`.
 
-Regargez ces exemples: https://github.com/damiencorpataux/infradon1/tree/main/examples/sessions/05-group-by.sql
+Regargez cet exemples: https://github.com/damiencorpataux/infradon1/tree/main/examples/sessions/05-group-by.sql
 
 
 Rappel: SQL `JOIN`
@@ -129,7 +129,8 @@ Ensuite, nous pouvons interroger cette vue:
 SELECT * FROM view_contact_status;
 ```
 
-L'usage d'une `VIEW` peut améliorer les performances des requêtes y relatives, car le SGBDR Postgres peut faire *cache* sur ces objets. 
+L'usage des `VIEW` améliore la lisibilité des requêtes, mais pas la performance de ces requêtes: le *moteur SQL* exécute les `SELECT` sur les `VIEW` exactement comme il exécuterait les requêtes sous-jacentes.
+<br>https://dba.stackexchange.com/a/151220 
 
 Une vue se comporte comme une table, nous pouvons donc applique les clauses `WHERE`, `ORDER BY`, `GROUP BY`, `JOIN`, etc.
 
@@ -196,11 +197,29 @@ Essayez avec la structure SQL de l'exercice [`02-micromessenger-model.sql`](../b
 
 Les `MATERIALIZED VIEWS`
 -
-Les *vues matérialisées* sont plus rapides que les *vues* car les données sont pré-calculée. Cependant, les *vues matérialisées* doivent être re-calculées de manière explicite via l'instruction `REFRESH MATERIALIZED VIEW <view_name>` pour que les données soient à jour.
+Les *vues matérialisées* sont plus rapides que les *vues* car les données sont pré-calculées. Cependant, lorsque les données des tables impliquées dans la requête sous-jacente, les *vues matérialisées* doivent être re-calculées de manière explicite via l'instruction `REFRESH MATERIALIZED VIEW <view_name>` pour que les données soient à jour.
 
-Explications: https://www.postgresqltutorial.com/postgresql-views/postgresql-materialized-views/
+Par exemple, dans la vue matérialisée décrite ci-dessous, lorsque je modifie le contenu des table `t1` ou `t2`, je dois mettre à jour la *vue matérialisée*. Sinon, les données de cette dernière ne reflèteront pas le nouvel état de ces tables:
+```sql
+CREATE MATERIALIZED VIEW mview_t1_t2 AS
+  SELECT * FROM t1 JOIN t2 ON t1.id = t2.t1_id;
+
+UPDATE t2 SET t1_id = 2 WHERE id = 1;
+SELECT * FROM mview_t1_t2;
+
+REFRESH MATERIALIZED VIEW mview_t1_t2;
+SELECT * FROM mview_t1_t2;
+```
+
+Explication: https://www.postgresqltutorial.com/postgresql-views/postgresql-materialized-views/
 
 A vous de jouer: Vérifiez pratiquement le fonctionnement des vues matérialisées décrites dans le tutoriel ci-dessus.
+
+En ajoutant `EXPLAIN` au début de la requête voyez la différence de traitement entre l'exécution de la requête SQL et de la même requête dans une vue matérialisée.
+```sql
+EXPLAIN SELECT * FROM t1 JOIN t2 ON t1.id = t2.t1_id;
+EXPLAIN SELECT * FROM mview_t1_t2;
+```
 
 
 Les `INDEX`
@@ -209,8 +228,23 @@ Pour accélérer les clauses WHERE, nous pouvons créer des index pour les colon
 
 A vous de jouer:
 - Trouver des explications sur comment déclarer un `INDEX` sur une colonne
-- Ajouter 1'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
+- Ajouter 10'000'000 de lignes à une table d'une database d'exemple (par exemple `contacts`) et faire un SELECT contenant une clause WHERE sur une colonne en testant les 2 cas: avec et sans INDEX
+  ```sql
+  INSERT INTO contact (name)
+    SELECT md5
+    FROM (
+      SELECT md5(random()::text) AS md5
+      FROM generate_series(1,10000000)
+    ) AS subquery;
 
+  SELECT COUNT(*) FROM contact WHERE name LIKE '%ab%';
+  SELECT COUNT(*) FROM contact WHERE name = 'Toto';
+  EXPLAIN ANALYZE SELECT COUNT(*) FROM contact WHERE name = 'Toto';
+
+  CREATE INDEX contact_name_index ON contact(name);
+  SELECT COUNT(*) FROM contact WHERE name = 'Toto';
+  EXPLAIN ANALYZE SELECT COUNT(*) FROM contact WHERE name = 'Toto';
+  ```
 
 Les `SEQUENCE`
 -
