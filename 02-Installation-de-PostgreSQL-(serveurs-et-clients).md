@@ -60,7 +60,7 @@ Donc:
 - Modèle couramment utilisé:
   <br>Local ⮕ Développement ⮕ Testing ⮕ Staging ⮕ Production
 - Adaptation à notre cas:
-  <br>Développement (local) ⮕ Staging (docker)
+  <br>Développement (local) ⮕ Staging (pingouin)
 - Raison:
   <br>Tout le monde développe et teste son code dans son environnement de *développement* pour ensuite le déployer dans l'environnement de *production*. 
 
