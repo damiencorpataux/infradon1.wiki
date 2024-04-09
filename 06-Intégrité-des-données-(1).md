@@ -79,12 +79,12 @@ Notez qu'il y a 2 manières de déclarer une contrainte sur une colonne:
     DROP TABLE IF EXISTS test;
     CREATE TABLE test (
         id SERIAL,
-        name VARCHAR(50) NOT NULL UNIQUE,
+        name VARCHAR(50) NOT NULL,
         test_id INTEGER,
         FOREIGN KEY (test_id) REFERENCES test (id),-- peut déclarer une fkey multi-colonnes
         CONSTRAINT test_pkey PRIMARY KEY (id),     -- peut déclarer une pkey multi-colonnes
         CONSTRAINT test_name_key UNIQUE (name),    -- peut déclarer un index multi-colonnes
-        CONSTRAINT test_name_check CHECK (LENGTH(name) > 1)
+        CONSTRAINT test_name_check CHECK (LENGTH(name) > 1)  -- peut déclarer un test multi-colonnes
     );
     ```
   - Comparez le résultat de ces 2 variantes de requêtes SQL
