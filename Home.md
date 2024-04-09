@@ -48,6 +48,7 @@ Exemples de cheatsheets:
 - ...todo: add an example cheatsheet for 1. structures (diagrams) and 2. language (SQL) 
 -->
 
+
 Documentation
 -
 - Support de cours: les 15 sessions du cours sont sur votre gauche
@@ -79,6 +80,7 @@ Calcul de la note finale:
 - Bonus 0.4 pour *[cheatsheet](#cheatsheet)* perso, dont la réalisation peut vous aider à intégrer la connaissance du cours
 
 Philosophie et hints:
+- Aucun matériel autorisé
 - Vous êtes testés sur votre capacité à sythétiser la connaissance qui vous est transmise
     <br>*💡 tout comme en cuisine, vous ne devez pas apprendre la recette par cœur, mais identifier est mémoriser les points d'articulation fondamentaux de chaque ingrédient, ici le contenu du cours, donné oralement et sur support ainsi que les documents référencés*
 
@@ -119,3 +121,8 @@ Merci
 - Claude P: pour la base, l'articulation et la structure du cours
 - Student A: pour l'idée de la cheatsheet perso
 -->
+
+
+Horaires
+-
+https://horaires.chabloz.eu
