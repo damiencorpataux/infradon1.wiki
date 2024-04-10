@@ -44,7 +44,7 @@ Les contraintes (`CONSTRAINT`)
 Dans l'optique de garantir l'intégirté des données, le rôle d'une `CONSTRAINT` est aussi de *contraindre* le contenu de chaque *colonne* d'une *table*.
 
 Exemples de contraintes courantes:
-  - `PRIMARY KEY`: Définit la colonne comme clé primaire - implique notamment la création d'un index `UNIQUE`
+  - `PRIMARY KEY`: Définit la colonne comme clé primaire - implique notamment la création d'un index `UNIQUE` et la définition de la colonne comme `NOT NULL`
   - `FOREIGN KEY`: Définit une intégrité référentielle via le concept de clés étrangères
     <br>Tutorial: https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-foreign-key/
   - `NOT NULL`: Définit la colonne comme ne pouvant pas contenir de valeur `NULL`
