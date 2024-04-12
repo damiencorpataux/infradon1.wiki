@@ -11,7 +11,8 @@ Pour actionner le tout, c'est à dire créer une `DATABASE` et des `TABLES` cont
 
 Les objets de Postgres
 -
-Dans Postgres, nous trouverons notamment les objets suivants:
+Dans Postgres, pour organiser nos données, nous trouverons notamment les objets suivants:
+
 - `DATABASE`: Objet racine d'un ensemble de données (personnes, clients, commandes, paiements, etc.), les databases sont cloisonnées et n'ont pas accès entre elles
 
 - `SCHEMA`: Objet permettant de séparer les *tables* en groupes sémantiquement cohérents - nous utilisons uniquement le schéma par défaut `public`
@@ -20,7 +21,7 @@ Dans Postgres, nous trouverons notamment les objets suivants:
 
 - `COLUMN`: Objet représentant un *champs* d'une entité
 
-- `TYPE`: Objet définissant el type de donnée contenu dans un *colonne* (booléen, numérique, caractère, chaîne de caractère, etc.)
+- `TYPE`: Objet définissant le type de donnée contenu dans un *colonne* (booléen, numérique, caractère, chaîne de caractère, etc.)
 
 - `FOREIGN KEY`: Objet créant une *référence vers* une autre *colonne* - d'une autre *table*, ou de la même table pour créer une *récusrivité (!)*
 
@@ -35,7 +36,7 @@ Structure vs. Contenu
 -
 Notez que nous pouvons classer les commandes SQL en deux groupes:
 - La partie structure: `CREATE`, `ALTER`, `DROP`
-- La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, ``SELECT`
+- La partie contenu: `INSERT INTO`, `UPDATE`, `DELETE FROM`, `SELECT`
 
 ![SQL Structure vs. Contenu](img/sql-structure-vs-content.drawio.png)
 
@@ -69,7 +70,7 @@ Postgres met donc à disposition un ensemble d'*objets* qui nous permettent d'*i
 - `DROP TABLE`: Supprimer
   <br>https://www.postgresql.org/docs/current/sql-droptable.html
 
-### Les types de colonnes
+### Les types de données
 Au sens large, un *type de donnée* définit la manière dont une donnée va être encodée (en binaire) lors de son insertion dans un système numérique - ici un *SGBDR*.
 
 Parmi les types les plus répandus, nous avons par exemple:
