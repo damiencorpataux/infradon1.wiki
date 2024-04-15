@@ -70,14 +70,15 @@ Documentation
 Evaluations
 -
 Dates:
-- Mardi 11 juin 2024 (3 classes en même temps, avec surveillants)
 - Mercredi 17 avril 2024 (3 classes en même temps, avec surveillants)
+- Mardi 11 juin 2024 (3 classes en même temps, avec surveillants)
 
 Calcul de la note finale:
-- 2 tests comptant pour 1/2 chacun, composés de:
-  - n Questions QCM
-  - 1..n Questions ouvertes
+- 2 tests comptant pour 1/2 chacun:
+  - 1h30
+  - 20 Questions QCM + 1 Question ouverte
 - Bonus 0.4 pour *[cheatsheet](#cheatsheet)* perso, dont la réalisation peut vous aider à intégrer la connaissance du cours
+  - A rendre le cours précédent le test du 11 juin
 
 Philosophie et hints:
 - Aucun matériel autorisé
