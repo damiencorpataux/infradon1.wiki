@@ -96,9 +96,9 @@ Philosophie et hints:
 - Vous êtes aussi testés sur votre capacité à être cohérent dans vos choix et expliquer losque vous avez fait des exceptions
     <br>*💡 tout comme en cuisine, eh bien... on ne mélange pas le sel et le sucre (ok on le fait, mais pas n'importe comment)*
 
-- Tous les éléments du support de cours qui ne traîtent pas du *service SGBDR* ou des élément directement liés, typiquement la partie dialogue HTTP entre le *Front-end* et le *Back-end* dans l'exemple *"full-stack"*, ne figureront en détail pas dans les examens.
+- Tous les éléments du support de cours qui ne traîtent pas du *service SGBDR* ou des élément directement liés, typiquement la partie dialogue HTTP entre le *Front-end* et le *Back-end* dans l'exemple *"full-stack"*, ne figureront pas dans les tests.
   <br>En revanche, vous devez être bien conscient des différentes manière de consommer le *service SGBDR*, typiquement via `psql`, ou les librairies de différents langages de programmation (Java, PHP, Python, etc.)
-  <br>*💡 vous devez apprendre à choisir judicieusement le niveau de détail de chaque élément de connaissance que vous intégrez*
+  <br>*💡 vous apprenez à choisir judicieusement le niveau de détail de chaque élément de connaissance que vous intégrez*
 
 
 Niveau du cours
