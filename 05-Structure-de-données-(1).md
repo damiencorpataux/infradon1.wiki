@@ -112,6 +112,7 @@ Nous verrons plus tard les autres moyens d'insérer des données:
 
 Les `VIEW`
 -
+<!-- TODO Commencer avec les `WITH`, à décplacer de 13-Fonctions-avancées-(1).md -->
 En SQL, les vues permettent de factoriser une requête SQL afin de la réutiliser. Pour ce faire, nous déclarons une vue:
 ```sql
 CREATE VIEW view_contact_status AS

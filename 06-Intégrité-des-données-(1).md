@@ -89,6 +89,8 @@ Notez qu'il y a 2 manières de déclarer une contrainte sur une colonne:
     ```
   - Comparez le résultat de ces 2 variantes de requêtes SQL
 
+<!--TODO: Les contraintes multi-colonnes -->
+
 
 Exercice
 -

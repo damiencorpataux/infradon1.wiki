@@ -5,7 +5,7 @@ Dans PostgreSQL, une transaction est un ensemble d'opérations SQL exécutées c
 
 Voyons ceci avec un exampleb d'utilisation (un *use-case*)...
 
-### Modèle de Données
+### Modèle de données
 Considérons une simple todo list avec deux tables
 
 ```sql

@@ -1,5 +1,3 @@
-- TODO: Les clé primaires multi-colonnes
-
 Héritage
 -
 Voici un exemple pour illustrer l'utilisation de l'héritage dans une base de données. Nous allons construire une structure de données minimaliste pour une application de gestion de tâches (todo list). Dans cette application, nous aurons deux types de tâches : les tâches simples et les tâches récurrentes. Les tâches récurrentes peuvent avoir des propriétés supplémentaires par rapport aux tâches simples.
