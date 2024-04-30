@@ -34,7 +34,7 @@ Ajout d'une nouvelle tâche
 ```sql
 BEGIN;
 INSERT INTO tasks (description, status) VALUES ('Faire les courses', 'à faire');
-INSERT INTO task_logs (task_id, action, timestamp) VALUES (NEW.task_id, 'création', NOW());
+INSERT INTO task_logs (task_id, action, timestamp) VALUES (1, 'création', NOW());
 COMMIT;
 ```
 
@@ -54,10 +54,23 @@ INSERT INTO task_logs (task_id, action, timestamp) VALUES (1, 'suppression', NOW
 COMMIT;
 ```
 
+`COMMIT` et `ROLLBACK`
+-
+Ces instructions SQL sont utilisé pour terminer la transaction:
+
+- `COMMIT` applique le contenu de la transaction, pour autant que toutes les requêtes soient exécutées avec succès. Dans le cas contraire, si un erreur est survenue, la transaction est annulée.
+
+- `ROLLBACK` annule l'application du contenu de la transaction, c'est-à-dire qu'aucune requête n'est exécutée.
+
+```sql
+BEGIN;
+DELETE FROM tasks WHERE task_id = 1;
+ROLLBACK;
+```
+
 
 Le problème de concurrence
 -
-
 Dans le cas de la suppression d'une tâche dans la todo list, l'utilisation de transactions est cruciale pour éviter des problèmes de concurrence et maintenir l'intégrité des données.
 
 Imaginons deux clients, connectés simultanément à la même base de données, qui tentent de supprimer la même tâche en même temps. Voici comment cela pourrait se dérouler :
