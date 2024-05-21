@@ -13,7 +13,7 @@ pg_dump -U username -F format -f "file_path" dbname
 Où:
 - `username` est le nom d'utilisateur pour se connecter à la base de données.
 - `format` peut être p (plain SQL), d (directory), t (tar) ou c (custom).
-- `file_path` est le chemin du fichier où la sauvegarde sera stockée.
+- `file_path` est le nom de fichier où la sauvegarde sera stockée.
 - `dbname` est le nom de la base de données à sauvegarder.
 
 **`pg_restore`** est outil est utilisé pour restaurer une base de données à partir d'un fichier de sauvegarde créé par `pg_dump`. La commande de base est:
@@ -24,7 +24,7 @@ pg_restore -U username -d dbname "file_path"
 Où:
 - `username` est le nom d'utilisateur pour se connecter à la base de données.
 - `dbname` est le nom de la base de données où les données seront restaurées.
-- `file_path` est le chemin du fichier où la sauvegarde sera stockée.
+- `file_path` est le chemin du fichier de sauvegarde à restaurer.
 
 Notez que `pg_restore` peut resaurer un *dump* au format *tar*. Pour restaurer un fichier *sql*, faut utiliser `psql` avec l'argument `-f`.
 
@@ -67,3 +67,7 @@ Pratiques recommandées
 - Automatisez les sauvegardes: L'utilisation de scripts et de tâches cron peut aider à automatiser le processus de sauvegarde.
 
 - Stockage hors site: Conservez les sauvegardes dans un emplacement hors site pour éviter la perte de données en cas de défaillance du site principal.
+
+Exercice
+-
+Importez le dump du tutoriel suivant: https://www.postgresqltutorial.com/postgresql-getting-started/postgresql-sample-database/
